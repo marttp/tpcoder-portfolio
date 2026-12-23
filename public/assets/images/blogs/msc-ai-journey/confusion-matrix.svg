@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 289" font-family="Arial, sans-serif"><title>Which predictions are correct?</title><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#536784" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="540" height="289" rx="14" fill="#f5f8ff"/>
+<rect x="0" y="0" width="540" height="46" rx="0" fill="#112848"/>
+<text x="19" y="30" text-anchor="start" font-size="20" font-weight="700" fill="#ffffff">Which predictions are correct?</text>
+<text x="331" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#112848">Prediction</text>
+<text x="238" y="111" text-anchor="middle" font-size="17" font-weight="500" fill="#112848">Positive</text>
+<text x="421" y="111" text-anchor="middle" font-size="17" font-weight="500" fill="#112848">Negative</text>
+<text x="132" y="158" text-anchor="end" font-size="16" font-weight="500" fill="#112848">Positive</text>
+<rect x="149" y="122" width="178" height="64" rx="7" fill="#c9f2e8"/>
+<text x="238" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="#00796f">True positive</text>
+<rect x="332" y="122" width="178" height="64" rx="7" fill="#ffe6ca"/>
+<text x="421" y="160" text-anchor="middle" font-size="17" font-weight="700" fill="#bb4c13">False negative</text>
+<text x="132" y="228" text-anchor="end" font-size="16" font-weight="500" fill="#112848">Negative</text>
+<rect x="149" y="192" width="178" height="64" rx="7" fill="#ffe6ca"/>
+<text x="238" y="230" text-anchor="middle" font-size="17" font-weight="700" fill="#bb4c13">False positive</text>
+<rect x="332" y="192" width="178" height="64" rx="7" fill="#c9f2e8"/>
+<text x="421" y="230" text-anchor="middle" font-size="17" font-weight="700" fill="#00796f">True negative</text>
+<text x="84" y="109" text-anchor="middle" font-size="17" font-weight="700" fill="#112848">Actual</text>
+</svg>
