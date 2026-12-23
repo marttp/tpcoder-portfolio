@@ -1,0 +1,69 @@
+---
+const tokens = ['Your', 'parcel', 'is', 'late'];
+const keys = [[1,0],[0,1],[0,0],[2,1]];
+const values = [4,2,0,10];
+const weights = [.576,.284,.140,0];
+---
+<figure class="not-prose attention" lang="en" data-attention>
+  <figcaption>One attention head · position 3 of 4</figcaption>
+  <p>Predict the next token after “Your parcel is”. Keys and values are fixed.</p>
+  <label>Query <output>[2.0, 1]</output>
+    <input type="range" min="-3" max="3" step=".1" value="2" aria-label="First query coordinate" />
+  </label>
+  <label><input type="checkbox" checked /> Apply causal mask</label>
+  <div class="gridrow"><b>Token</b><b>Key</b><b>Score</b><b>Weight</b><b>Value</b></div>
+  {tokens.map((token,i) => <div class="gridrow" data-key={keys[i].join(',')} data-value={values[i]}>
+    <b>{token}</b><span>[{keys[i].join(',')}]</span><span class="score">{['1.414','0.707','0.000','−∞'][i]}</span>
+    <span class="weight"><span>{(weights[i]*100).toFixed(1)}%</span><i style={'width:'+weights[i]*100+'%'}></i></span><span>{values[i]}</span>
+  </div>)}
+  <div aria-live="polite"><strong>Weighted sum = 2.872</strong>
+    <p>“late” is hidden. Its weight is zero.</p>
+  </div>
+</figure>
+<script>
+  function initAttention(){
+    document.querySelectorAll<HTMLElement>('[data-attention]:not([data-ready])').forEach(lab=>{
+      lab.dataset.ready='1';
+      const range=lab.querySelector<HTMLInputElement>('[type=range]')!;
+      const mask=lab.querySelector<HTMLInputElement>('[type=checkbox]')!;
+      const rows=Array.from(lab.querySelectorAll<HTMLElement>('[data-key]'));
+      function update(){
+        const x=range.valueAsNumber;
+        lab.querySelector('output')!.textContent='['+x.toFixed(1)+', 1]';
+        const scores=rows.map((row,i)=>{
+          const [a,b]=row.dataset.key!.split(',').map(Number);
+          return mask.checked && i>2 ? -Infinity : (x*a+b)/Math.SQRT2;
+        });
+        const exp=scores.map(s=>Math.exp(s-Math.max(...scores)));
+        const sum=exp.reduce((a,b)=>a+b,0);
+        let result=0;
+        rows.forEach((row,i)=>{
+          const w=exp[i]/sum;
+          row.querySelector('.score')!.textContent=Number.isFinite(scores[i])?scores[i].toFixed(3):'−∞';
+          row.querySelector('.weight span')!.textContent=(100*w).toFixed(1)+'%';
+          row.querySelector('i')!.style.width=(100*w)+'%';
+          result+=w*Number(row.dataset.value);
+        });
+        lab.querySelector('strong')!.textContent='Weighted sum = '+result.toFixed(3);
+        lab.querySelector('[aria-live] p')!.textContent=mask.checked?'“late” is hidden. Its weight is zero.':'Target leakage! The current position can read “late” before predicting it.';
+      }
+      lab.addEventListener('input',update);
+      update();
+    });
+  }
+  initAttention();
+  document.addEventListener('astro:page-load',initAttention);
+</script>
+<style>
+.attention{color:#152e51;background:#eef4ff;border:1px solid #c7d7f5;padding:clamp(.65rem,3vw,1.4rem);border-radius:1rem;margin:1.75rem 0;line-height:1.5;font-variant-numeric:tabular-nums}
+figcaption{font-size:1.18rem;font-weight:700}
+p{margin:.3rem 0}
+label{display:block;margin:.85rem 0;font-weight:600}
+input{accent-color:#2347c9;cursor:pointer}
+input[type=range]{width:100%;height:1.6rem;display:block}
+.gridrow{display:grid;grid-template-columns:1fr .9fr 1.15fr 1.5fr .85fr;align-items:center;text-align:center;font-size:clamp(.72rem,2.8vw,.98rem);padding:.5rem 0;border-bottom:1px solid #c7d7f5}
+.weight{background:#d5e1fa;border-radius:.2rem;position:relative;overflow:hidden}
+.weight span{position:relative;z-index:1}
+i{background:#8bbaff;position:absolute;inset:0 auto 0 0}
+[aria-live]{margin-top:1rem}
+</style>
