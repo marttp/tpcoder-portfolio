@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 302" font-family="Arial, sans-serif"><title>Causal self-attention</title><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#536784" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="540" height="302" rx="14" fill="#f5f8ff"/>
+<rect x="0" y="0" width="540" height="46" rx="0" fill="#112848"/>
+<text x="19" y="30" text-anchor="start" font-size="20" font-weight="700" fill="#ffffff">Causal self-attention</text>
+<text x="189" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#112848">Key position</text>
+<text x="106" y="102" text-anchor="middle" font-size="16" font-weight="500" fill="#536784">1</text>
+<text x="62" y="132" text-anchor="middle" font-size="16" font-weight="500" fill="#536784">Q1</text>
+<rect x="81" y="109" width="50" height="34" rx="4" fill="#3155c6"/>
+<text x="106" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">✓</text>
+<rect x="135" y="109" width="50" height="34" rx="4" fill="#dfe5ef"/>
+<text x="160" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#536784">×</text>
+<rect x="189" y="109" width="50" height="34" rx="4" fill="#dfe5ef"/>
+<text x="214" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#536784">×</text>
+<rect x="243" y="109" width="50" height="34" rx="4" fill="#dfe5ef"/>
+<text x="268" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#536784">×</text>
+<text x="160" y="102" text-anchor="middle" font-size="16" font-weight="500" fill="#536784">2</text>
+<text x="62" y="171" text-anchor="middle" font-size="16" font-weight="500" fill="#536784">Q2</text>
+<rect x="81" y="148" width="50" height="34" rx="4" fill="#3155c6"/>
+<text x="106" y="171" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">✓</text>
+<rect x="135" y="148" width="50" height="34" rx="4" fill="#3155c6"/>
+<text x="160" y="171" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">✓</text>
+<rect x="189" y="148" width="50" height="34" rx="4" fill="#dfe5ef"/>
+<text x="214" y="171" text-anchor="middle" font-size="20" font-weight="700" fill="#536784">×</text>
+<rect x="243" y="148" width="50" height="34" rx="4" fill="#dfe5ef"/>
+<text x="268" y="171" text-anchor="middle" font-size="20" font-weight="700" fill="#536784">×</text>
+<text x="214" y="102" text-anchor="middle" font-size="16" font-weight="500" fill="#536784">3</text>
+<text x="62" y="210" text-anchor="middle" font-size="16" font-weight="500" fill="#536784">Q3</text>
+<rect x="81" y="187" width="50" height="34" rx="4" fill="#3155c6"/>
+<text x="106" y="210" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">✓</text>
+<rect x="135" y="187" width="50" height="34" rx="4" fill="#3155c6"/>
+<text x="160" y="210" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">✓</text>
+<rect x="189" y="187" width="50" height="34" rx="4" fill="#3155c6"/>
+<text x="214" y="210" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">✓</text>
+<rect x="243" y="187" width="50" height="34" rx="4" fill="#dfe5ef"/>
+<text x="268" y="210" text-anchor="middle" font-size="20" font-weight="700" fill="#536784">×</text>
+<text x="268" y="102" text-anchor="middle" font-size="16" font-weight="500" fill="#536784">4</text>
+<text x="62" y="249" text-anchor="middle" font-size="16" font-weight="500" fill="#536784">Q4</text>
+<rect x="81" y="226" width="50" height="34" rx="4" fill="#3155c6"/>
+<text x="106" y="249" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">✓</text>
+<rect x="135" y="226" width="50" height="34" rx="4" fill="#3155c6"/>
+<text x="160" y="249" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">✓</text>
+<rect x="189" y="226" width="50" height="34" rx="4" fill="#3155c6"/>
+<text x="214" y="249" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">✓</text>
+<rect x="243" y="226" width="50" height="34" rx="4" fill="#3155c6"/>
+<text x="268" y="249" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">✓</text>
+<rect x="326" y="116" width="22" height="22" rx="4" fill="#3155c6"/>
+<text x="359" y="133" text-anchor="start" font-size="17" font-weight="600" fill="#112848">Visible</text>
+<rect x="326" y="154" width="22" height="22" rx="4" fill="#dfe5ef"/>
+<text x="359" y="171" text-anchor="start" font-size="17" font-weight="600" fill="#112848">Masked</text>
+<text x="408" y="210" text-anchor="middle" font-size="16" font-weight="500" fill="#112848">Each query reads</text>
+<text x="408" y="231" text-anchor="middle" font-size="16" font-weight="500" fill="#112848">its own position</text>
+<text x="408" y="252" text-anchor="middle" font-size="16" font-weight="500" fill="#112848">and earlier ones.</text>
+<text x="188" y="284" text-anchor="middle" font-size="16" font-weight="500" fill="#536784">Q = Query</text>
+</svg>
