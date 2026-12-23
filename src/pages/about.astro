@@ -3,51 +3,56 @@ import Layout from '../layouts/BaseLayout.astro';
 import experiences from '../data/experiences.json';
 import introduce from '../data/introduce.json';
 import type { EducationExperience } from '../data/props';
-import SectionTitle from '../components/SectionTitle';
 import IntroduceMyself from '../components/IntroduceMyself';
 
-const educations: EducationExperience[] = experiences.education;
+const education: EducationExperience[] = experiences.education;
 ---
 
-<Layout title="About Me" description="Information about Thanaphoom Babparn">
-  <SectionTitle title="About Me" />
-  <IntroduceMyself name={introduce.name} nickname={introduce.nickname} statement={introduce.statement} />
+<Layout title="About Me" description="About Thanaphoom Babparn, software engineer, mentor and writer.">
+  <div class="mx-auto max-w-5xl max-sm:-mx-4 lg:py-6">
+    <IntroduceMyself {...introduce} />
 
-  <div class="border-b-2 border-gray-400 my-8"></div>
-
-  <section>
-    <h2 class="text-3xl font-bold mb-4">Educations</h2>
-    <ul class="list-none md:px-8">
-      {
-        educations.map((edu, index) => (
-          <div class="flex flex-col justify-center items-center md:flex-row">
-            <li class="mb-8">
-              <h3 class="text-xl font-bold">
-                {edu.degree} in {edu.fieldOfStudy}
-              </h3>
-              <h4 class="text-lg font-bold">{edu.school}</h4>
-              <p class="text-gray-700">
-                {edu.startDate} - {edu.endDate}
-              </p>
-              <div class="my-4">
-                <h4 class="text-lg font-bold">Course relevant</h4>
-                <ul class="list-disc list-inside mt-2">
-                  {edu.courses.map((course, index) => (
-                    <li>{course}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-            {edu.images.map((image, index) => (
-              <img
-                src={image}
-                alt="Graduated images"
-                class="w-full md:w-2/5 mx-auto my-4 md:my-0 rounded-lg"
-              />
+    <section class="mt-12 border-t border-zinc-200 pt-8 dark:border-zinc-700 lg:mt-16">
+      <h2 class="mb-6 text-3xl font-bold tracking-tight">Education</h2>
+      <div class="grid gap-10 lg:grid-cols-2 lg:gap-8">
+        {education.map((edu) => (
+          <article class="flex flex-col">
+            {edu.images.map((image) => (
+              <a href={image} target="_blank" rel="noopener noreferrer"
+                class="mb-5 block overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-700">
+                <img
+                  src={image}
+                  alt={`View full-size graduation image for ${edu.school}`}
+                  class="aspect-[2358/1102] w-full object-cover"
+                  loading="lazy"
+                />
+              </a>
             ))}
-          </div>
-        ))
-      }
-    </ul>
-  </section>
+            <h3 class="text-2xl font-bold tracking-tight">
+              <span class="mb-1 block text-xs font-semibold uppercase tracking-widest text-emerald-800 dark:text-primary-light">
+                {edu.degree}<span class="sr-only"> in</span>
+              </span>
+              {edu.fieldOfStudy}
+            </h3>
+            <p class="mt-1 mb-5 text-zinc-600 dark:text-zinc-300">
+              {edu.website ? (
+                <a href={edu.website} target="_blank" rel="noopener noreferrer" class="hover:underline">
+                  {edu.school} <span aria-hidden="true">↗</span>
+                </a>
+              ) : edu.school}
+            </p>
+            <details class="group border-y border-zinc-200 dark:border-zinc-700">
+              <summary class="flex cursor-pointer list-none items-center justify-between py-3 font-medium hover:text-emerald-700 dark:hover:text-primary-light [&::-webkit-details-marker]:hidden">
+                Key areas of study ({edu.courses.length})
+                <span aria-hidden="true" class="text-xl group-open:rotate-45">+</span>
+              </summary>
+              <ul class="grid gap-2 pb-5 pl-5 text-sm text-zinc-700 marker:text-emerald-600 dark:text-zinc-300 sm:grid-cols-2">
+                {edu.courses.map((course) => <li class="list-disc pr-3">{course}</li>)}
+              </ul>
+            </details>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
 </Layout>
