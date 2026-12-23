@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 222" font-family="Arial, sans-serif"><title>Heatmap</title><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#536784" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="330" height="222" rx="14" fill="#f5f8ff"/>
+<rect x="0" y="0" width="330" height="46" rx="0" fill="#112848"/>
+<text x="19" y="30" text-anchor="start" font-size="20" font-weight="700" fill="#ffffff">Heatmap</text>
+<rect x="35" y="62" width="41" height="25" rx="2" fill="#dbe5ff"/>
+<rect x="79" y="62" width="41" height="25" rx="2" fill="#9eb7ff"/>
+<rect x="123" y="62" width="41" height="25" rx="2" fill="#6188e5"/>
+<rect x="167" y="62" width="41" height="25" rx="2" fill="#3155c6"/>
+<rect x="211" y="62" width="41" height="25" rx="2" fill="#9eb7ff"/>
+<rect x="255" y="62" width="41" height="25" rx="2" fill="#dbe5ff"/>
+<rect x="35" y="90" width="41" height="25" rx="2" fill="#9eb7ff"/>
+<rect x="79" y="90" width="41" height="25" rx="2" fill="#3155c6"/>
+<rect x="123" y="90" width="41" height="25" rx="2" fill="#112848"/>
+<rect x="167" y="90" width="41" height="25" rx="2" fill="#6188e5"/>
+<rect x="211" y="90" width="41" height="25" rx="2" fill="#6188e5"/>
+<rect x="255" y="90" width="41" height="25" rx="2" fill="#9eb7ff"/>
+<rect x="35" y="118" width="41" height="25" rx="2" fill="#6188e5"/>
+<rect x="79" y="118" width="41" height="25" rx="2" fill="#112848"/>
+<rect x="123" y="118" width="41" height="25" rx="2" fill="#3155c6"/>
+<rect x="167" y="118" width="41" height="25" rx="2" fill="#9eb7ff"/>
+<rect x="211" y="118" width="41" height="25" rx="2" fill="#dbe5ff"/>
+<rect x="255" y="118" width="41" height="25" rx="2" fill="#9eb7ff"/>
+<rect x="35" y="146" width="41" height="25" rx="2" fill="#3155c6"/>
+<rect x="79" y="146" width="41" height="25" rx="2" fill="#6188e5"/>
+<rect x="123" y="146" width="41" height="25" rx="2" fill="#9eb7ff"/>
+<rect x="167" y="146" width="41" height="25" rx="2" fill="#dbe5ff"/>
+<rect x="211" y="146" width="41" height="25" rx="2" fill="#9eb7ff"/>
+<rect x="255" y="146" width="41" height="25" rx="2" fill="#6188e5"/>
+<text x="50" y="202" text-anchor="middle" font-size="14" font-weight="500" fill="#112848">Low</text>
+<text x="280" y="202" text-anchor="middle" font-size="14" font-weight="500" fill="#112848">High</text>
+<rect x="81" y="189" width="34" height="13" rx="0" fill="#dbe5ff"/>
+<rect x="115" y="189" width="34" height="13" rx="0" fill="#9eb7ff"/>
+<rect x="149" y="189" width="34" height="13" rx="0" fill="#6188e5"/>
+<rect x="183" y="189" width="34" height="13" rx="0" fill="#3155c6"/>
+<rect x="217" y="189" width="34" height="13" rx="0" fill="#112848"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 222" font-family="Arial, sans-serif"><title>Line chart</title><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#536784" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="330" height="222" rx="14" fill="#f5f8ff"/>
+<rect x="0" y="0" width="330" height="46" rx="0" fill="#112848"/>
+<text x="19" y="30" text-anchor="start" font-size="20" font-weight="700" fill="#ffffff">Line chart</text>
+<path d="M33 78H307" fill="none" stroke="#d9e2f3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M33 112H307" fill="none" stroke="#d9e2f3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M33 146H307" fill="none" stroke="#d9e2f3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M33 64V180H307" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round"/>
+<path d="M34 158L78 117L122 132L166 90L210 106L254 79L304 68" fill="none" stroke="#3155c6" stroke-width="4" stroke-linejoin="round"/>
+<text x="169" y="206" text-anchor="middle" font-size="15" font-weight="500" fill="#112848">Time</text>
+</svg>

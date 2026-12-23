@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 303" font-family="Arial, sans-serif"><title>How a neural network learns</title><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#536784" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="540" height="303" rx="14" fill="#f5f8ff"/>
+<rect x="0" y="0" width="540" height="46" rx="0" fill="#112848"/>
+<text x="19" y="30" text-anchor="start" font-size="20" font-weight="700" fill="#ffffff">How a neural network learns</text>
+<path d="M49 124L178 104" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M49 124L178 148" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M49 124L178 192" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M49 124L178 236" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M49 170L178 104" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M49 170L178 148" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M49 170L178 192" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M49 170L178 236" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M49 216L178 104" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M49 216L178 148" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M49 216L178 192" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M49 216L178 236" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M178 104L301 124" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M178 104L301 170" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M178 104L301 216" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M178 148L301 124" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M178 148L301 170" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M178 148L301 216" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M178 192L301 124" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M178 192L301 170" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M178 192L301 216" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M178 236L301 124" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M178 236L301 170" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M178 236L301 216" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M301 124L410 170" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M301 170L410 170" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M301 216L410 170" fill="none" stroke="#a4b9d9" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="49" cy="124" r="11" fill="#00796f"/>
+<circle cx="49" cy="170" r="11" fill="#00796f"/>
+<circle cx="49" cy="216" r="11" fill="#00796f"/>
+<circle cx="178" cy="104" r="11" fill="#3155c6"/>
+<circle cx="178" cy="148" r="11" fill="#3155c6"/>
+<circle cx="178" cy="192" r="11" fill="#3155c6"/>
+<circle cx="178" cy="236" r="11" fill="#3155c6"/>
+<circle cx="301" cy="124" r="11" fill="#3155c6"/>
+<circle cx="301" cy="170" r="11" fill="#3155c6"/>
+<circle cx="301" cy="216" r="11" fill="#3155c6"/>
+<circle cx="410" cy="170" r="11" fill="#bb4c13"/>
+<text x="49" y="82" text-anchor="middle" font-size="17" font-weight="500" fill="#112848">Input</text>
+<text x="239" y="82" text-anchor="middle" font-size="17" font-weight="500" fill="#112848">Hidden layers</text>
+<text x="410" y="82" text-anchor="middle" font-size="17" font-weight="500" fill="#112848">Output</text>
+<path d="M67 65H398" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M425 170H449" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="451" y="150" width="74" height="40" rx="7" fill="#ffe6ca"/>
+<text x="488.0" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#bb4c13">Loss</text>
+<path d="M488 192V258H53V235" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="269" y="286" text-anchor="middle" font-size="17" font-weight="700" fill="#112848">Backpropagation sends gradients back</text>
+</svg>

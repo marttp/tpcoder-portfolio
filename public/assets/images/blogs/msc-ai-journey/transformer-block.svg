@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 510" font-family="Arial, sans-serif"><title>Inside a pre-norm Transformer block</title><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#536784" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="540" height="510" rx="14" fill="#f5f8ff"/>
+<rect x="0" y="0" width="540" height="46" rx="0" fill="#112848"/>
+<text x="19" y="30" text-anchor="start" font-size="20" font-weight="700" fill="#ffffff">Inside a pre-norm Transformer block</text>
+<text x="270" y="79" text-anchor="middle" font-size="18" font-weight="700" fill="#112848">Input vectors</text>
+<path d="M270 87V108" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="133" y="110" width="274" height="40" rx="7" fill="#e6ebf5"/>
+<text x="270.0" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#112848">Layer normalization</text>
+<path d="M270 150V168" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="133" y="170" width="274" height="40" rx="7" fill="#e2eaff"/>
+<text x="270.0" y="196" text-anchor="middle" font-size="17" font-weight="700" fill="#3155c6">Multi-head self-attention</text>
+<path d="M270 210V234" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M270 95H65V252H250" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<circle cx="270" cy="95" r="4" fill="#536784"/>
+<circle cx="270" cy="252" r="17" fill="#112848"/>
+<path d="M261 252h18M270 243v18" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="85" y="241" text-anchor="start" font-size="16" font-weight="600" fill="#536784">Residual</text>
+<text x="299" y="258" text-anchor="start" font-size="16" font-weight="600" fill="#536784">Add</text>
+<path d="M270 268V289" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="133" y="291" width="274" height="40" rx="7" fill="#e6ebf5"/>
+<text x="270.0" y="317" text-anchor="middle" font-size="17" font-weight="700" fill="#112848">Layer normalization</text>
+<path d="M270 331V349" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="133" y="351" width="274" height="40" rx="7" fill="#c9f2e8"/>
+<text x="270.0" y="377" text-anchor="middle" font-size="17" font-weight="700" fill="#00796f">Feed-forward network</text>
+<path d="M270 391V415" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M270 276H65V433H250" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<circle cx="270" cy="276" r="4" fill="#536784"/>
+<circle cx="270" cy="433" r="17" fill="#112848"/>
+<path d="M261 433h18M270 424v18" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="85" y="422" text-anchor="start" font-size="16" font-weight="600" fill="#536784">Residual</text>
+<text x="299" y="439" text-anchor="start" font-size="16" font-weight="600" fill="#536784">Add</text>
+<path d="M270 450V472" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="270" y="494" text-anchor="middle" font-size="18" font-weight="700" fill="#112848">Output vectors</text>
+</svg>
