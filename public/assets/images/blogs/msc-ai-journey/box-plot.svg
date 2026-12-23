@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 222" font-family="Arial, sans-serif"><title>Box plot</title><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#536784" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="330" height="222" rx="14" fill="#f5f8ff"/>
+<rect x="0" y="0" width="330" height="46" rx="0" fill="#112848"/>
+<text x="19" y="30" text-anchor="start" font-size="20" font-weight="700" fill="#ffffff">Box plot</text>
+<path d="M32 125H228M32 108V142M228 108V142" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round"/>
+<rect x="86" y="100" width="75" height="50" rx="0" fill="#e2eaff"/>
+<path d="M86 100H161V150H86ZM121 100V150" fill="none" stroke="#3155c6" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="293" cy="125" r="5" fill="#bb4c13"/>
+<text x="86" y="173" text-anchor="middle" font-size="14" font-weight="500" fill="#112848">Q1</text>
+<text x="161" y="173" text-anchor="middle" font-size="14" font-weight="500" fill="#112848">Q3</text>
+<text x="121" y="86" text-anchor="middle" font-size="15" font-weight="500" fill="#112848">Median</text>
+<text x="290" y="103" text-anchor="middle" font-size="14" font-weight="500" fill="#112848">Outlier</text>
+</svg>
