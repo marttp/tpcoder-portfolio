@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 222" font-family="Arial, sans-serif"><title>Pie chart</title><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#536784" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="330" height="222" rx="14" fill="#f5f8ff"/>
+<rect x="0" y="0" width="330" height="46" rx="0" fill="#112848"/>
+<text x="19" y="30" text-anchor="start" font-size="20" font-weight="700" fill="#ffffff">Pie chart</text>
+<circle cx="165" cy="134" r="73" fill="#3155c6"/>
+<path d="M165 134V207A73 73 0 0 1 92 134Z" fill="#00796f"/><path d="M165 134H92A73 73 0 0 1 165 61Z" fill="#bb4c13"/>
+<text x="201" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">50%</text>
+<text x="135" y="111" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">25%</text>
+<text x="135" y="169" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">25%</text>
+</svg>
