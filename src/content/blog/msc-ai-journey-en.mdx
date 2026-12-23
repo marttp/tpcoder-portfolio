@@ -1,0 +1,449 @@
+---
+title: 'What I learned doing an MSc in AI while working full-time as a software engineer'
+description: 'My experience at Udacity Institute of AI & Technology, a college of Woolf. Seven core modules, AI Ops Engineer, and the maths I kept coming back to.'
+pubDate: '2026-12-22'
+tags: ['AI', 'Machine Learning', 'Software Engineering', 'Education']
+heroImage: '/assets/images/blogs/msc-ai-journey/hero.webp'
+language: 'en'
+translationSlug: 'msc-ai-journey-th'
+---
+
+import StudyCharts from "../../components/blog/StudyCharts.astro";
+import StudyTrace from "../../components/blog/StudyTrace.astro";
+
+When Andrew Ng shared his AI Engineering Skills Map, I tried to find my day job on it. I kept running into things I'd already started learning on my own.
+
+I had a similar idea of where software engineering was going. As for how much I know about AI, I've still got a long way to go before I can compare myself with Andrew Ng. 😅
+
+When I wrote about [AI agents](/blog/top-10-types-of-ai-agents/) and [AI system design](/blog/practical-ai-system-design-from-model-call-to-reliable-product/), I was already thinking about who could read the data, how long to wait for a model call and how to trace a bad answer.
+
+One word in my diagram kept raising questions for me. **Evaluation.**
+
+Say you ask my app a question. It finds a document and gives you an answer with a citation. How do I write a test that tells me whether you got what you needed? How many questions do I need? If a new model scores a little higher, did I happen to pick questions it was good at?
+
+## Why I went back to school
+
+I wrote [a reflection in Thai on how Andrew Ng's Skills Map fits my work](/blog/reflect-future-work-and-skills-from-andrew-ng-ai-engineering-skills-map-th/). Seeing that overlap was one more reason to dig deeper. I wanted to understand how people working in machine learning and deep learning choose their training data, test a model and decide what they can claim from the results.
+
+I like maths. I also find it hard as it gets more advanced. Back when I was choosing a career, I figured I probably wouldn't be very happy doing that kind of maths every day. That's one reason I went into backend engineering instead of becoming a data scientist. The other one? I enjoy distributed systems more.
+
+So why sign up for a degree with all that maths in it?
+
+**I wanted to get better at it.**
+
+I was going to study AI anyway. Why not get a master's degree while I was at it?
+
+## What if the learning we do after graduation became the degree?
+
+I often hear people in tech ask how universities can keep up. By the time a course gets updated, how far has the technology moved on?
+
+I graduated in Computer Engineering and I still keep signing up for courses. Even with a master’s, you’ll probably run into something at work that sends you looking for a lesson from someone who’s done it before.
+
+I learnt a lot by doing the work. Some of it never came up at university. And even if you and I have spent the same number of years in backend engineering, a problem you solve every week might be one I’ve never seen.
+
+That’s why I put so much emphasis on hands-on practice on [TP Coder](https://www.youtube.com/channel/UC5JMHvrfKREtQoDi_AQO_Hg). I share problems I’ve run into at work so other developers can try them out before they run into them too.
+
+I wanted to try the idea from the student’s side. **If we keep learning from people in the industry after graduation anyway, could we build a whole master’s degree around that?**
+
+## Why Udacity?
+
+Georgia Tech’s OMSCS, the University of Bath and the University of York were among the first names that came to mind. As for why I left them off my final shortlist, I think my budget explains quite a bit. 😅
+
+All three offer master’s degrees. The MSc in AI I studied through Udacity is a master’s degree too, awarded by Woolf. What caught my interest was the way I’d learn. People working in the industry would teach me, and with **competency-based learning**, I’d have to show what I could do with what I’d learnt.
+
+I also value the network you build at university. You get to know classmates and meet graduates who took the same courses years before you.
+
+[Udacity and Woolf announced the MSc in AI](https://www.businesswire.com/news/home/20251015217506/en/Udacity-Woolf-Launch-Masters-Degree-in-AI-Democratizing-Access-to-Graduate-Programs-in-Tech) on 15 October 2025. Less than a year had passed when I enrolled. It was a bit early to expect a long list of graduates from this particular programme.
+
+I’d already built a professional network through work. This time I was happy to make that trade-off for a chance to test an idea I’d spent years putting into practice on TP Coder.
+
+Udacity’s YouTube video [introduces the MSc in AI at 0:34](https://www.youtube.com/watch?v=is9pSpMjjjg&t=34s). Two bits I was especially curious about were [how past Udacity coursework counts at 1:57](https://www.youtube.com/watch?v=is9pSpMjjjg&t=117s) and [how students are graded at 4:39](https://www.youtube.com/watch?v=is9pSpMjjjg&t=279s).
+
+## How much credit did I get for prior learning?
+
+Which number would you notice first in this email I got from Udacity?
+
+<img src="/assets/images/blogs/msc-ai-journey/udacity-rpl.webp" alt="My Udacity Back to School email offering up to 33% credit for prior experience" width="500" loading="lazy" />
+
+The 50% discount looked good. The line that made me want to read more was below the sign-up button.
+
+> **Earn up to 33% of your master's credits from prior experience**
+
+When I saw 33%, my first thought was that after about seven years in backend engineering, surely some of what I’d learnt at work might count. 😅
+
+I also spend a lot of time learning outside the classroom. It’d be nice if some of that could count towards my master’s too. So I applied for **Recognition of Prior Learning (RPL)** to find out.
+
+Woolf approved **20 of my 90 ECTS credits** for Tier 2 electives. That's about 22% of my degree. The 33% in my email was the maximum advertised in that offer.
+
+The price in the email was a promotion. [Udacity's MSc in Artificial Intelligence programme page](https://www.udacity.com/masters-artificial-intelligence) has the course details and current RPL terms.
+
+## From the welcome email to enrolment
+
+The first email welcomed me to the master's programme by name. If you stop at the headline, it sounds like I was already in. The next paragraph explained that I still had steps to complete.
+
+<img src="/assets/images/blogs/msc-ai-journey/udacity-welcome.webp" alt="Udacity welcomes me and explains how to finish enrolment" width="540" loading="lazy" />
+
+The email confirming my enrolment came from Woolf. It said Udacity Institute of AI & Technology had approved my application.
+
+<img src="/assets/images/blogs/msc-ai-journey/woolf-enrolment.webp" alt="Woolf confirms my college approved my application and I am enrolled in the MSc in AI" width="540" loading="lazy" />
+
+Now I had three names in front of me. Udacity, Woolf and Udacity Institute of AI & Technology. Who was teaching me, and who would award my degree?
+
+## What is Udacity?
+
+<img src="/assets/images/blogs/msc-ai-journey/udacity.png" alt="Udacity logo" width="212" class="bg-white p-3" loading="lazy" />
+
+Udacity is the online learning platform I used. It provided the lessons, projects and feedback from reviewers. A Nanodegree groups courses and projects around a skill, such as building AI agents.
+
+I earned a Nanodegree certificate called **Agentic AI**. On my MSc transcript, the corresponding module is **Intelligent Systems**, worth five credits. I'll use the transcript names below.
+
+## What is Woolf?
+
+<img src="/assets/images/blogs/msc-ai-journey/woolf.png" alt="Woolf logo" width="176" class="bg-white p-3" loading="lazy" />
+
+[Woolf](https://woolf.university/colleges) is a higher education institution licensed in Malta. It has several member colleges. Students study through one of those colleges, and [Woolf awards the degree](https://support.udacity.com/hc/en-us/articles/360015779092-Is-Udacity-an-accredited-educational-institution).
+
+You can find the details in [**my academic record**](https://woolf.university/id/4402125849).
+
+## What is Udacity Institute of AI & Technology?
+
+[Udacity Institute of AI & Technology](https://woolf.university/colleges/udacity-institute-of-ai-technology) is the college within Woolf where I enrolled for the online MSc. That's what *constituent college* means on my graduate record.
+
+If you ask me where I took the Agentic AI course, I'd say Udacity. If you ask which college I graduated from, it's Udacity Institute of AI & Technology. And if a form asks for the institution that awarded my degree, I put Woolf.
+
+## How I studied while working full-time
+
+It's easier to explain where I studied than how many hours I put in.
+
+**On the commute**, I'd watch lessons or read. I could skim familiar topics like Python and data pipelines and slow down when I hit something new. Sometimes I'd open Codex or Claude on my phone to talk through how to break a project into smaller tasks.
+
+**At my desk**, I'd open the notebook, run the code and look at the data alongside the output. In statistics, I could draw a chart in Python. To explain why it had that shape, I had to go back and forth between the data and the formula.
+
+When the maths got heavy, I changed the order. **What problem does this solve? When would I use it? What could go wrong?** Once I had a question in mind, the formula was easier to follow.
+
+## Core modules
+
+For this crash course, I’ve picked **a few topics from each of the seven core modules and my AI Ops Engineer elective**. Each course covered more than I’ve included here.
+
+I’ve arranged the modules around how software represents data, how models learn from it and how a system uses what it learns to make decisions.
+
+### 1. Introduction to Computer Programming: Part 1
+
+Programming starts with how we store data and what we ask a computer to do with it. In Python, **variables** give data a name, **conditions** decide which steps run, **loops** repeat steps and **functions** group related steps so we can call them again.
+
+How we store a collection affects how we read it. A **list** keeps items in order. A **dictionary** lets us look up a value by a name or identifier called a key.
+
+#### How does a model represent data?
+
+A **feature** is an input we choose for a prediction. The **target** is what we want to predict. Represent the features of one observation as an ordered set of numbers and we have a **vector**. Stack observations in rows, keeping each feature in the same column, and we have a **matrix**.
+
+A **tensor** can hold numerical data across any number of axes, including a single value with no axes. Its **shape** tells us the size of each axis.
+
+<img src="/assets/images/blogs/msc-ai-journey/feature-matrix.svg" alt="Each vector forms one row of the matrix. Columns represent features." width="540" height="260" loading="lazy" class="mx-auto w-full max-w-xl" />
+
+In a linear model, a **weight** tells us how much the output changes and in which direction when a feature changes, holding the others fixed. Multiplying each feature by its weight and summing the products gives the **dot product**. The **bias** is a constant added to that sum.
+
+### 2. Applied Data Analytics
+
+The first question I’d ask is **what does one row represent?** That level of detail is called **data granularity**. Combining data at different levels can count the same observation more than once and change a total or an average.
+
+**Data cleaning** deals with duplicates, missing values, inconsistent formats and units. **Exploratory data analysis (EDA)** looks at how values are distributed, which variables move together and which observations deserve a closer look.
+
+#### Choosing a chart
+
+<StudyCharts charts={[
+  ["Bar chart", "Differences between categories using bar length"],
+  ["Histogram", "Where numerical values cluster across intervals"],
+  ["Line chart", "Change over time or another meaningful order"],
+  ["Scatter plot", "The relationship between two numerical variables through the position of each point"],
+  ["Box plot", "The median, spread of the middle half and points beyond the whiskers"],
+  ["Heatmap", "The value at each intersection of two dimensions using colour"],
+  ["Pie chart", "Each category’s share of a whole"],
+  ["Stacked bar chart", "How the composition of several groups compares"],
+]} />
+
+#### What can statistics tell us?
+
+The **mean** uses every value, so extreme observations can shift it considerably. The **median** measures the centre by position after sorting. A **percentile** gives a cutoff at or below which a specified share of observations falls.
+
+**Conditional probability** is the chance of an event given what we already know. **Bayes’ rule** describes how to update a probability when we get new evidence.
+
+An **A/B test** randomly assigns people to groups to compare two alternatives. **Bootstrapping** repeatedly draws samples from the observed data with replacement to estimate how much a statistic might vary.
+
+A **confidence interval** gives a range of estimates reflecting sampling uncertainty. A **p-value** measures how likely a result at least as extreme would be under the stated null hypothesis. The size of the effect and its practical value are separate questions.
+
+### 3. Introduction to Machine Learning
+
+**Machine learning (ML)** lets a program learn patterns from data. **Training** is when a model learns. **Inference** is when we use the trained model on new inputs.
+
+The types of learning differ in the feedback available to the model.
+
+- **Supervised learning** uses labelled observations. Regression predicts a numerical value. Classification predicts which category an observation belongs to.
+- **Unsupervised learning** looks for structure without target labels.
+- **Reinforcement learning** learns how to choose actions from rewards, taking their longer-term consequences into account.
+
+<img src="/assets/images/blogs/msc-ai-journey/learning-tasks.svg" alt="Regression predicts a value, classification separates classes and clustering finds groups." width="540" height="273" loading="lazy" class="mx-auto w-full max-w-xl" />
+
+#### How do models learn different patterns?
+
+**Linear regression** learns weights and a bias to predict a number. For two classes, **logistic regression** passes a score through a sigmoid function to estimate a probability. A **threshold** turns that probability into a decision.
+
+A **decision tree** learns which feature to split on at each step. In classification, **Gini impurity** measures how mixed the classes are within a group. A lower value means the group is closer to a single class.
+
+A **random forest** combines trees trained with different samples and feature choices. **Gradient boosting** builds models in sequence. Each new model learns how to reduce the errors of the combined prediction so far.
+
+A **support vector machine (SVM)** looks for a boundary with a wide gap between classes. That gap is the margin. The observations that help define the boundary are support vectors.
+
+Without labels, **K-means** groups observations by distance to their nearest centre and repeatedly updates each centre from its members. **Principal component analysis (PCA)** reduces dimensions by finding new axes that preserve as much variation as possible for the number of axes we keep.
+
+#### How do we know whether a model learnt anything useful?
+
+A **loss function** measures prediction error. **Mean absolute error (MAE)** averages the sizes of the errors. **Mean squared error (MSE)** squares them first, giving larger mistakes more weight.
+
+We use **training data** to fit the model, **validation data** to choose methods and settings, and **test data** for an independent evaluation. A model that performs well only on its training data may be **overfitting**. **Data leakage** happens when information unavailable at prediction time influences training or evaluation.
+
+In classification, we call the group we want to detect the **positive class**. Each metric asks a different question.
+
+| Metric | What it measures |
+| --- | --- |
+| Accuracy | The share of all predictions that were correct |
+| Precision | The share of predicted positives that were actually positive |
+| Recall | The share of actual positives that the model found |
+| F1 | The harmonic mean of precision and recall, which gives them equal importance and falls sharply when either is low |
+
+### 4. Introduction to Deep Learning
+
+**Deep learning** is a branch of ML that uses **neural networks** with multiple layers. Each layer learns to transform its inputs into a representation the next layer can use.
+
+A **neuron** combines weighted inputs, adds a bias and passes the result through an **activation function**. A nonlinear activation such as ReLU lets the network learn relationships that repeated linear operations alone cannot capture.
+
+#### How does a neural network learn?
+
+During the **forward pass**, information flows through the layers to produce a prediction. A loss function measures the error. **Backpropagation** works backwards to find how each weight affects the loss. It uses the **chain rule**, which relates the rates of change of functions applied in sequence.
+
+<img src="/assets/images/blogs/msc-ai-journey/neural-network.svg" alt="Inputs pass through hidden layers to the output. Gradients flow back from the loss." width="540" height="303" loading="lazy" class="mx-auto w-full max-w-xl" />
+
+The **gradient** collects these rates of change. The **optimiser** uses them to update the weights. **Gradient descent** takes a step in the direction of decreasing loss. The **learning rate** controls the step size. Training usually processes a group of observations called a **batch** at a time. One pass through the training set is an **epoch**.
+
+A **vanishing gradient** shrinks as it travels backwards, slowing learning in earlier layers. An **exploding gradient** grows large enough to make updates unstable.
+
+#### Neural network architectures
+
+- A **convolutional neural network (CNN)** slides the same set of weights, called a filter, across positions to learn local patterns.
+- A **recurrent neural network (RNN)** reads a sequence in order, passing information forward through a hidden state.
+- **LSTMs and GRUs** use gates to control how much information to keep, forget or take in. An LSTM has a separate memory cell. A GRU combines storage and updates in one state.
+- A **Transformer** uses attention to decide how much information each position draws from other positions.
+
+For generation, a **generative adversarial network (GAN)** trains a generator alongside a model that learns to distinguish generated data from training data. A **diffusion model** learns to reverse a process that adds noise, then uses that ability to generate data in stages.
+
+### 5. Introduction to Artificial Intelligence
+
+**Artificial intelligence (AI)** covers both systems that follow rules we write and systems that learn from data. One approach is **search**, which looks for a sequence of actions that takes a system from its starting state to a goal.
+
+**Breadth-first search** explores options by number of steps. **Dijkstra’s algorithm** explores the lowest accumulated cost first when step costs are nonnegative. **A-star** also considers an estimate of the cost still to come.
+
+#### How do Transformers and attention work?
+
+A **large language model (LLM)** learns patterns of language from large amounts of data. A **tokeniser** splits text into units called **tokens** and assigns each an ID. An **embedding** maps that ID to a vector learnt during training.
+
+A key idea in the [Transformer](https://arxiv.org/abs/1706.03762) is **attention**. Each position draws information from relevant positions. How much it takes from each depends on the context.
+
+- A **query** represents what the current position is looking for.
+- A **key** is what the query is compared with to measure relevance.
+- A **value** carries the information each position can contribute.
+
+**Scaled dot-product attention** scores each query against the keys and scales the scores according to the width of the keys. **Softmax** converts those scores to weights that add up to one. The output is a weighted sum of the values.
+
+<img src="/assets/images/blogs/msc-ai-journey/scaled-dot-product.svg" alt="Query–key dot products are divided by the square root of the key dimension. Softmax turns the scores into weights for summing the values." width="540" height="442" loading="lazy" class="mx-auto w-full max-w-xl" />
+
+**Self-attention** draws queries, keys and values from the same sequence. **Cross-attention** uses queries from one sequence to read keys and values from another. **Multi-head attention** runs several attention calculations in parallel. Each head can learn different relationships before the outputs are combined.
+
+Within a Transformer block, **attention** mixes information across positions. A **feed-forward network** transforms the features within each position. A **residual connection** adds the original input back to the result. **Layer normalisation** adjusts the scale of features within each position to help keep training stable.
+
+<img src="/assets/images/blogs/msc-ai-journey/transformer-block.svg" alt="A pre-norm Transformer block normalizes inputs before multi-head self-attention and again before the feed-forward network. Each stage adds its input back through a residual connection." width="540" height="510" loading="lazy" class="mx-auto w-full max-w-xl" />
+
+#### How does an LLM generate text?
+
+An **encoder** builds a representation of the input in context. A **decoder** generates an output sequence. In an encoder–decoder **sequence-to-sequence** model, the decoder can read the encoder’s outputs through cross-attention.
+
+A **decoder-only** language model trains by predicting the next token. A **causal mask** hides future positions so the model can only use information up to the current position. **Rotary position embedding (RoPE)** encodes order by rotating parts of the queries and keys so their scores can reflect relative distance.
+
+<img src="/assets/images/blogs/msc-ai-journey/causal-attention.svg" alt="Each query can attend to its own position and earlier positions only." width="540" height="302" loading="lazy" class="mx-auto w-full max-w-xl" />
+
+During **prefill** the model reads the initial text. During **decoding** it generates one token at a time. Each candidate has a raw score called a **logit**. **Temperature** controls how concentrated the probability is on high-scoring choices. A [KV cache](https://huggingface.co/docs/transformers/en/cache_explanation) stores previously computed keys and values to reduce repeated work.
+
+#### Prompting, retrieval or fine-tuning?
+
+**Prompting** supplies instructions and context with each request. **Retrieval-augmented generation (RAG)** adds a step that looks up external information to help answer the question. Both can use the existing model weights.
+
+**Fine-tuning** trains a model further to change its behaviour. **Low-rank adaptation (LoRA)** keeps the original weights fixed and trains smaller sets of parameters that adjust the effects of selected weights.
+
+**Multimodal** describes a model that can process several kinds of data together by mapping text, images or audio into representations it can combine.
+
+### 6. Intelligent Systems
+
+An **agent** observes its environment, chooses an action towards a goal and uses the outcome to make its next decision. This cycle is the **agent loop**. It needs a condition that tells it when to stop.
+
+<img src="/assets/images/blogs/msc-ai-journey/agent-loop.svg" alt="The agent observes state, checks the goal, acts and observes the result until it stops." width="540" height="306" loading="lazy" class="mx-auto w-full max-w-xl" />
+
+In an LLM-based agent, the language model interprets a request and proposes steps. The surrounding application manages data, permissions and execution.
+
+- **State** records the current task and the results of earlier steps.
+- **Memory** keeps information for later use, potentially across tasks or conversations.
+- **Retrieval** finds relevant information for a decision.
+- A **tool** is a function the agent can request. **Tool calling** specifies the function and arguments for the application to check before execution.
+
+A **workflow** defines the paths a task can follow in advance. A **planner** can choose or adjust steps as information comes in. A **multi-agent system** divides responsibilities among agents. It needs clear rules for sharing information, handing work over and deciding when the task is complete.
+
+### 7. Ethical Artificial Intelligence Practices
+
+One question I keep coming back to is **who bears the cost when a model gets a decision wrong?** An overall score can hide differences in how often those mistakes affect different groups.
+
+**Bias** here means a systematic tendency that can arise from data selection, labelling or decision criteria. The same word has another meaning in a linear model, where it refers to a constant added to the score.
+
+#### How do we measure fairness?
+
+A **false positive** marks someone as belonging to the positive class when they don’t. A **false negative** misses someone who does. Each fairness measure compares a different rate across groups.
+
+<img src="/assets/images/blogs/msc-ai-journey/confusion-matrix.svg" alt="Actual classes form rows and predictions form columns. Errors fall outside the diagonal." width="540" height="289" loading="lazy" class="mx-auto w-full max-w-xl" />
+
+- **Demographic parity** compares the share of all people selected in each group.
+- **Equal opportunity** compares the share of eligible people selected in each group.
+- **Equalised odds** compares both the share of eligible people selected and the share of ineligible people selected by mistake.
+
+#### Who can review a decision?
+
+**Data governance** covers where data comes from, what it can be used for, who has access and how long it’s kept. **Explainability** helps people understand which factors influenced a prediction. Knowing what the model relied on still leaves the question of cause and effect open.
+
+A **model card** describes the intended use, evaluation data and known limits of a model. **Accountability** means identifying who is responsible for outcomes, who can review or pause the system and how someone affected by a decision can challenge it.
+
+## Elective modules
+
+### AI Ops Engineer
+
+A service can return HTTP 200 while every prediction is wrong. AI operations adds another question to the usual latency and error dashboards. Is the system still doing the job we released it to do?
+
+#### MLOps
+
+**Machine learning operations (MLOps)** covers the work of training, releasing and looking after a model. To explain yesterday’s delivery estimate I’d need the model version, the inputs and how we converted the distance. A **pipeline** is a repeatable sequence of steps. **HTTP 200** tells us the HTTP request succeeded.
+
+A model release needs an identity. Keep versions of the data snapshot, feature code, training settings and model together. A registry records which version passed evaluation and which is serving traffic. A **shadow deployment** runs a candidate on copied inputs without affecting user decisions. A **canary** serves it to a small share of users. Only the latter exposes users to the candidate's decisions.
+
+**Training-serving skew** means the same record arrives in different forms during training and serving. **Data drift** means the distribution of inputs changes, for example a shift towards heavier parcels. **Concept drift** means the relationship between the input and target changes, such as a new shipping fee for the same route. Compare feature values to catch skew, distributions to flag drift and predictions against later outcomes to measure the damage.
+
+#### From training run to rollback
+
+Suppose mean absolute error for delivery time falls from three hours to two, but outside the city it jumps from four hours to seven. Would you ship it? A pipeline checking only the overall mean just approved it.
+
+<StudyTrace title="Release gates for a delivery model" paths={[
+  ["Reproduce", ["Git revision", "DVC data version", "MLflow run", "Model version"], "Log the split, parameters, metrics and fitted preprocessing with the model."],
+  ["Compare", ["Same held-out rows", "Overall MAE", "Regional MAE", "Check limits"], "A lower average can hide a regression in one region. Define tolerances before comparing."],
+  ["Recover", ["Pause rollout", "Restore prior bundle", "Replay fixed inputs"], "Roll back the feature transform with the model. Check that the old version still accepts current inputs."]
+]} />
+
+**DVC** lets Git track references to data while large files live in separate storage. **MLflow Tracking** records run parameters, metrics and artifacts. The **Model Registry** manages registered model versions. Log the resolved version at prediction time. An alias like champion may point somewhere else tomorrow.
+
+One more catch. Parcels still in transit have no final delivery time. If we measure errors tonight using only delivered parcels, we’ve filtered out some of the slowest ones. Save prediction IDs and timestamps, join outcomes later and report what fraction of each dispatch day’s parcels have known results.
+
+#### LLMOps
+
+**LLMOps** includes the parts that influence a language model’s answer. In RAG, split documents into passages called **chunks** and build a searchable **index**. A **retriever** finds candidates. A **reranker** can compare each candidate with the question again to sort the results. The text available to the model for this call is its **context**.
+
+A prompt, an index update or a different retrieval depth can change an answer with the same model weights. Version those pieces together. Keep representative questions with the evidence needed to answer them. Compare candidates on the same inputs and repeat noisy cases.
+
+**Context recall** checks how much required evidence reached the model. **Context precision** rewards useful passages ranked near the top. **Faithfulness** checks support for the answer's claims. **Answer relevance** checks whether the answer addresses the request. Retrieving more passages can increase recall while adding distracting text and token cost.
+
+Measure time to first token separately from total latency. Streaming can make a reply feel faster without shortening the whole generation. Track cost per successful task, including retries. A cheaper call that takes four attempts may cost more than one expensive call.
+
+#### When RAG gets the wrong answer
+
+The suffix @K limits us to the first K results. Count distinct passages against a set we’ve already checked.
+
+- **Recall@K** = relevant passages in the first K ÷ all relevant passages.
+- **Precision@K** = relevant passages in the first K ÷ K.
+
+Say we need two passages. A gives the deadline for changing an address. B gives an exception for cash on delivery. Our top three are A, C and D. We found one of two required passages, so **Recall@3 = 0.5**. Only one result is relevant, so **Precision@3 = 1/3**. This last metric gives the same score whether A came first or third. A rank-sensitive metric can tell the difference.
+
+If B ranks twentieth and we send ten passages to a reranker, even a perfect reranker can’t recover B. Check that B entered the index and that chunking kept the exception with its heading. Compare keyword search for exact service codes with vector search for paraphrases. If B reached the context and the answer still missed the exception, inspect the prompt and generated claims.
+
+#### AgentOps
+
+**AgentOps** covers the actions an agent takes between a request and its outcome. A **trace** records the path of one request. A **span** times one part of that path, such as an API call. An **idempotency key** gives retries the same identifier so a service that supports it can treat them as one operation.
+
+Track each decision, tool request and outcome in a trace. Give tools only the permissions they need. Limit steps, time and cost. Use an idempotency key for a logical write when the receiving service supports it. Replay failures with simulated tools so debugging doesn't repeat a side effect.
+
+Here's how I'd separate the three layers when a user reports a bad delivery estimate. Did the predictor return the wrong number? Did the LLM describe the right number with the wrong unit? Or did the agent query the wrong shipment? The same complaint can require three different fixes.
+
+#### LangChain, LangGraph and Langfuse
+
+I ask an agent to change a delivery address. It says it’s done, but the parcel goes to the old address. Where would you look?
+
+**[LangChain](https://docs.langchain.com/oss/python/langchain/overview)** connects models and tools. Give the model a tool called `preview_change` with a description and argument types. A model tool call gives us a name, arguments and a call ID. The application checks access, calls the service and returns a tool result with the matching ID. A tool call in the message history alone tells us nothing about whether the address changed.
+
+**[LangGraph](https://docs.langchain.com/oss/python/langgraph/interrupts)** lets us define how steps read and update state. LangChain agents already run on LangGraph. I’d write the graph myself when I need control over a step like approval. Separate preview, review and write into nodes. A conditional edge picks the next node from the result.
+
+<StudyTrace title="One address change · three outcomes" paths={[
+  ["Approved", ["Preview v3", "Checkpoint", "Resume v3", "Apply once"], "Match the approved version and caller to the saved proposal before writing."],
+  ["Edited", ["Preview v3", "Edit to v4", "Reject v3", "Review v4"], "An earlier approval cannot authorise a different address."],
+  ["Lost response", ["Apply op-42", "Timeout", "Read op-42", "Already applied"], "A successful write can outlive the HTTP request. Reconcile before retrying."]
+]} />
+
+Here’s just the review node. Assume the backend has authenticated the reviewer and each saved version is immutable.
+
+```python
+from langgraph.types import interrupt
+
+def review(state):
+    decision = interrupt({
+        "change_id": state["change_id"],
+        "version": state["version"],
+        "preview": state["masked_preview"],
+    })
+    approved = (
+        decision.get("approved") is True
+        and decision.get("change_id") == state["change_id"]
+        and decision.get("version") == state["version"]
+    )
+    return {"approved": approved}
+```
+
+Compile the graph with a checkpointer. After approval the backend invokes it with `Command(resume=decision)` and the same `thread_id`. One detail matters here. **The node that called interrupt runs again from the beginning.** Send an email before the interrupt in that node and you might send it twice. The write node should recheck access and the current version and use a stable operation ID to deduplicate writes.
+
+**[Langfuse](https://langfuse.com/integrations/frameworks/langchain)** helps us see what happened. Attach a callback handler to the graph invocation and inspect the trace for each run. Nested observations include tool spans and model generations. Track token usage, latency and prompt versions. If resuming creates a separate trace, link the runs with a shared reference. Redact names and addresses before exporting.
+
+Here’s a simulated trace. The steps run in sequence after approval.
+
+For sequential work, **total time = sum of step durations** and **time share = step duration ÷ total time**. Adding parallel spans would count overlapping time twice.
+
+| Observation | Duration | Result |
+| --- | ---: | --- |
+| Check version | 20 ms | v3 approved |
+| Apply change | 2,000 ms | Timeout |
+| Read operation | 80 ms | Pending |
+| Generate reply | 400 ms | Address updated |
+
+We get 20 + 2,000 + 80 + 400 = 2,500 ms, or 2.5 seconds. The write took 2,000 ÷ 2,500 = 80% of the time. Making the model twice as fast saves only 200 ms. My first question is **how did Pending turn into Address updated?**
+
+I’d route pending operations to a fixed reply saying we’re waiting for confirmation. Save this case in an evaluation dataset, stub the status tool to return Pending and check both the number of writes and the message shown to the customer. Now we can replay the same failure after a prompt or model change.
+
+## Graduation
+
+![Cover of my MSc in Artificial Intelligence documents with the Udacity logo](/assets/images/blogs/msc-ai-journey/msc-ai-degree.jpg)
+
+Looking back at those two welcome emails, I think my graduate record explains the three names best.
+
+![Woolf confirms that Thanaphoom Babparn graduated from Udacity Institute of AI & Technology, a constituent college of Woolf](/assets/images/blogs/msc-ai-journey/woolf-graduate.jpg)
+
+## Would I choose it again?
+
+**Yes, under the same circumstances.** I already felt it was worth it by the time I finished the seven core modules.
+
+So how deep could I go with the kind of learning I usually do outside the classroom?
+
+Statistics alone gave me plenty to revisit. When I tried to explain the shape of a chart and what I could conclude from it, I had to go back to both the data and the formula.
+
+The maths and statistics pushed me further than I expected. I passed Machine Learning and still have plenty to learn.
+
+If I went back to my Skills Map post, I’d write more about **evaluation**. Take my opening question about how to tell if a new model is better. If it gets 99% right, I want to look at the other 1%. Which cases did it miss? Did the old model get them right? Who pays for those mistakes?
+
+After years of teaching on TP Coder, taking a turn as the student made me more confident that the learning we do outside the classroom can form the basis of a degree. I think it’s a good fit for people with some work experience. I could bring questions from my backend work to class and try out what I learnt on those same problems.
