@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 260" font-family="Arial, sans-serif"><title>From a vector to a matrix</title><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#536784" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="540" height="260" rx="14" fill="#f5f8ff"/>
+<rect x="0" y="0" width="540" height="46" rx="0" fill="#112848"/>
+<text x="19" y="30" text-anchor="start" font-size="20" font-weight="700" fill="#ffffff">From a vector to a matrix</text>
+<text x="113" y="89" text-anchor="middle" font-size="18" font-weight="700" fill="#112848">One observation</text>
+<text x="380" y="89" text-anchor="middle" font-size="18" font-weight="700" fill="#112848">Features</text>
+<rect x="298" y="105" width="51" height="34" rx="4" fill="#3155c6"/>
+<text x="323" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">a₁</text>
+<rect x="32" y="105" width="51" height="34" rx="4" fill="#3155c6"/>
+<text x="57" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">a₁</text>
+<rect x="354" y="105" width="51" height="34" rx="4" fill="#00796f"/>
+<text x="379" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">a₂</text>
+<rect x="88" y="105" width="51" height="34" rx="4" fill="#00796f"/>
+<text x="113" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">a₂</text>
+<rect x="410" y="105" width="51" height="34" rx="4" fill="#bb4c13"/>
+<text x="435" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">a₃</text>
+<rect x="144" y="105" width="51" height="34" rx="4" fill="#bb4c13"/>
+<text x="169" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">a₃</text>
+<text x="476" y="128" text-anchor="start" font-size="15" font-weight="500" fill="#536784">Row 1</text>
+<rect x="298" y="144" width="51" height="34" rx="4" fill="#e2eaff"/>
+<text x="323" y="167" text-anchor="middle" font-size="16" font-weight="700" fill="#3155c6">b₁</text>
+<rect x="354" y="144" width="51" height="34" rx="4" fill="#c9f2e8"/>
+<text x="379" y="167" text-anchor="middle" font-size="16" font-weight="700" fill="#00796f">b₂</text>
+<rect x="410" y="144" width="51" height="34" rx="4" fill="#ffe6ca"/>
+<text x="435" y="167" text-anchor="middle" font-size="16" font-weight="700" fill="#bb4c13">b₃</text>
+<text x="476" y="167" text-anchor="start" font-size="15" font-weight="500" fill="#536784">Row 2</text>
+<rect x="298" y="183" width="51" height="34" rx="4" fill="#e2eaff"/>
+<text x="323" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="#3155c6">c₁</text>
+<rect x="354" y="183" width="51" height="34" rx="4" fill="#c9f2e8"/>
+<text x="379" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="#00796f">c₂</text>
+<rect x="410" y="183" width="51" height="34" rx="4" fill="#ffe6ca"/>
+<text x="435" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="#bb4c13">c₃</text>
+<text x="476" y="206" text-anchor="start" font-size="15" font-weight="500" fill="#536784">Row 3</text>
+<path d="M209 122H286" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="114" y="168" text-anchor="middle" font-size="19" font-weight="700" fill="#3155c6">Vector</text>
+<text x="380" y="241" text-anchor="middle" font-size="19" font-weight="700" fill="#3155c6">Matrix</text>
+</svg>
