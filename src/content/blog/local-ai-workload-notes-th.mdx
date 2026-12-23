@@ -1,0 +1,186 @@
+---
+title: 'What can you actually run with local model'
+description: 'แบ่ง local model ตามงานที่ทำ ตั้งแต่ค้นโน้ต สรุปข้อความ อ่านภาพ เขียน code ไปจนถึง agent พร้อมข้อจำกัดและช่วง memory คร่าว ๆ'
+pubDate: '2026-10-25'
+tags: ['AI', 'Software Engineering', 'LLM']
+heroImage: '/assets/images/blogs/local-ai-workload-notes/hero.png'
+language: 'th'
+translationSlug: 'local-ai-workload-notes-en'
+---
+
+import MermaidDiagram from '../../components/blog/MermaidDiagram.astro';
+
+{/* IMAGE PROMPT (hero.png): Flat vector editorial laptop with a model cube, documents, memory modules and an engineer. Light ivory background, soft shadows, navy, teal and orange. Exact label: LOCAL AI, spell exactly. No other text, meta/style words, duplicate labels, boxes or typos. No photorealism. */}
+
+## What do you want the model to do?
+
+เวลาพูดถึงการรัน model บนเครื่องตัวเอง ผมอยากรู้เรื่องง่าย ๆ ก่อนครับ ค้นโน้ตได้มั้ย อ่าน receipt ได้หรือเปล่า ช่วยเขียน function สั้น ๆ ได้แค่ไหน แล้วแต่ละงานต้องใช้เครื่องประมาณไหน
+
+ผมขอแบ่งงานเป็น 4 tiers ตามสิ่งที่ขอให้ model ทำครับ ไม่ได้เรียงว่า model ไหนฉลาดกว่า Model ตัวเดียวอาจทำได้หลาย tier ส่วน embedding model ก็มีหน้าที่ต่างจาก chat model แม้จะรันบน laptop เครื่องเดียวกัน
+
+บทความนี้เป็นโน้ตอธิบายประเภทงานครับ ยังไม่มีผล benchmark ที่ผมรันเอง
+
+| Tier | ใช้ทำอะไร? | ได้อะไรกลับมา? |
+| --- | --- | --- |
+| 1. Search | ค้นข้อความที่เกี่ยวกับคำถาม | ย่อหน้าจากไฟล์ของคุณ |
+| 2. Text | อธิบาย เขียนใหม่ สรุป หรือดึงข้อมูล | Draft, summary หรือ fields |
+| 3. Images and code | อ่านภาพ หรือทำงานกับ code ส่วนเล็ก ๆ | ข้อมูลจากภาพ หรือ code ที่เสนอให้แก้ |
+| 4. Tools and agents | เรียก functions แล้วทำงานหลายขั้น | ผลจาก tool หรือ artifact ที่เปลี่ยนไป |
+
+<MermaidDiagram chart={`mindmap
+  root((Local model workloads))
+    Tier 1 - Search
+      Embeddings
+      Find related notes
+    Tier 2 - Text
+      Chat and drafts
+      Summaries
+      Structured fields
+    Tier 3 - Images and code
+      Read receipts
+      Describe screenshots
+      Edit small functions
+    Tier 4 - Tools and agents
+      Call a function
+      Read project files
+      Edit and run tests
+`} />
+
+## Tier 1: search your own files
+
+### Embedding models
+
+กลุ่มนี้มีเป้าหมายคือช่วยคุณหาข้อมูลที่มีอยู่แล้วครับ
+
+สมมุติว่าคุณจดโน้ตเรื่อง API retry เอาไว้ แล้วค้นด้วยคำถามว่าทำยังไงไม่ให้ process request ซ้ำ ย่อหน้าที่ต้องการอาจใช้คำว่า idempotency แทน Semantic search ช่วยค้นจากความหมายที่เกี่ยวข้อง แม้ใช้คำคนละชุด
+
+Embedding model แปลงข้อความเป็นชุดตัวเลขที่เรียกว่า vector ครับ Application เอา vector ของคำถามไปเทียบกับ vectors ของเอกสาร แล้วดึงข้อความที่เกี่ยวข้องกลับมา
+
+<MermaidDiagram chart={`flowchart LR
+  A[Your documents] --> B[Split into chunks]
+  B --> C[Embedding model]
+  C --> D[Stored vectors and source text]
+  E[Your question] --> F[Same embedding model]
+  D --> G[Compare vectors]
+  F --> G
+  G --> H[Return relevant passages]
+`} />
+
+ตัวอย่างคือ `embeddinggemma` ขนาด 300M parameters ซึ่งไฟล์ default บน Ollama อยู่ราว 622 MB งานของ model กลุ่มนี้คือ retrieval และการเทียบความหมายของข้อความ ไม่ได้เขียนคำตอบแบบ chat ให้คุณครับ
+
+ผมอยากแยกสองอย่างที่มักถูกพูดรวมกันไว้หน่อย:
+
+- Search คืนย่อหน้าที่เกี่ยวข้องพร้อมชื่อไฟล์
+- RAG เพิ่มขั้นให้ generative model เขียนคำตอบจากย่อหน้าที่ค้นมาได้
+
+แค่ส่วนแรกก็ใช้ค้นโน้ตได้แล้วครับ ไม่จำเป็นต้องมี chat ครอบทุกครั้ง ข้อจำกัดคือข้อความที่ความหมายใกล้กันอาจยังไม่ตอบคำถาม และวิธีแบ่งเอกสารเป็น chunks ก็มีผลว่าค้นเจออะไรบ้าง
+
+## Tier 2: work with text you provide
+
+### Chat and writing
+
+กลุ่มนี้คือ generative model ที่ช่วยคุณทำงานกับข้อความครับ เป้าหมายอาจเป็นการอธิบายแนวคิด เขียนข้อความใหม่ หรือเรียบเรียงโน้ตเป็น draft
+
+สมมุติว่าคุณมีข้อมูล API request ที่ล้มเหลวอยู่หนึ่งย่อหน้า แล้วอยากย่อเป็น status update Model มีข้อมูลที่จำเป็นอยู่ใน input แล้ว โจทย์นี้ต่างจากการถามชื่อ framework version ล่าสุดให้ตอบจากความจำ
+
+Qwen 3.5 รุ่นเล็ก ๆ เป็นตัวอย่างของ model ที่ใช้คุยเรื่องนี้ได้ครับ เลข 2B หมายถึงประมาณสองพันล้าน parameters บอกขนาดของ model ยังไม่ได้รับประกันว่ารู้เรื่องไหนมากน้อยแค่ไหน
+
+สิ่งที่ผมคาดหวังจากงานแบบนี้คือ draft ที่อ่านแล้วแก้ต่อได้ ส่วนคำตอบเกี่ยวกับข้อมูลใหม่หรือความรู้เฉพาะทาง ต่อให้เขียนลื่นก็ยังต้องตรวจครับ
+
+### Summarisation
+
+เป้าหมายของงานนี้คือช่วยลดข้อความที่คุณต้องอ่านครับ
+
+สมมุติว่ามี meeting note ยาว ๆ รวมทั้งข้อสรุป คำถามที่ยังค้าง และคนรับผิดชอบ คุณอยากได้ recap สั้น ๆ พร้อมรายการเรื่องที่ยังไม่จบ Model กำลังจัดระเบียบข้อมูลที่ให้ไป ไม่ต้องรู้เรื่องใน meeting มาก่อน
+
+ข้อจำกัดสำคัญคือ input อยู่ครบใน context ที่ตั้งไว้หรือเปล่า Context ต้องรองรับทั้ง input และ tokens ที่ model สร้างเพิ่มครับ Model รองรับ context ใหญ่ ไม่ได้แปลว่า runtime บนเครื่องจัดสรร memory ไว้เท่านั้นแล้ว
+
+### Structured extraction
+
+ส่วน extraction มีเป้าหมายอีกแบบครับ คุณอยากได้ fields ที่ application เอาไปใช้ต่อได้
+
+สมมุติว่าข้อความร้องเรียนเรื่อง delivery มี order number วันที่ และสิ่งที่ลูกค้าต้องการ Model ช่วยแปลงข้อความนั้นเป็น ticket record ได้ ส่วน JSON schema ระบุว่าต้องมี fields อะไรและใช้ชนิดข้อมูลไหน
+
+{/* IMAGE PROMPT (validation.png): Flat vector conceptual illustration with two cards on a developer desk. Light ivory background, soft shadows, navy, teal and orange. Exact labels: VALID JSON and CHECK THE FACTS, spell exactly. Left numeric field 420, right numeric field 240. Green braces and checkmark, orange magnifying glass. No other words, meta/style text, duplicate boxes or labels, or typos. No photorealism. */}
+
+![JSON ระบุ 420 ทั้งที่เอกสารต้นทางเป็น 240](/assets/images/blogs/local-ai-workload-notes/validation.png)
+
+มีข้อจำกัดอยู่หน่อยครับ JSON ผ่าน schema ได้ทั้งที่ใส่ค่าผิด Schema ตรวจรูปแบบ ส่วนการเทียบ fields กับข้อความต้นทางช่วยตรวจความหมาย
+
+สำหรับผม ประโยชน์ของ tier นี้ค่อนข้างธรรมดาเลยครับ ลดการ copy ข้อมูล ลดการจัด format แล้วก็ช่วยขึ้น draft แรก ไม่ต้องรับผิดชอบทั้ง workflow ก็มีงานให้ทำแล้ว
+
+## Tier 3: read images and work on small code tasks
+
+### Vision models
+
+Vision model รับภาพพร้อมคำถามได้ครับ เป้าหมายอาจเป็นการอ่าน receipt อธิบาย screenshot หรือดึงค่าจาก chart
+
+สมมุติว่าคุณมีภาพ receipt แล้วอยากได้ชื่อร้าน รายการสินค้า และยอดรวม นี่คือการอ่านภาพร่วมกับ extraction ที่อยู่ใน tier 2
+
+ทั้ง Qwen 3.5 และ Gemma 4 มีรุ่นที่รับ image input ได้ครับ Model เดียวจึงอาจรองรับทั้ง text และ vision ไม่จำเป็นต้องใช้ model แยกทุกประเภทงาน
+
+ส่วนที่ทำให้ยากคือภาพที่ส่งเข้าไปนี่แหละ ตัวอักษรเล็ก ภาพเบลอ layout และภาษามีผลกับคำตอบ การอ่าน receipt ภาษาอังกฤษได้ยังไม่บอกว่า model อ่าน invoice ภาษาไทยได้ดีแค่ไหน แล้วการบอกสิ่งที่มองเห็นก็มีโอกาสเดาน้อยกว่าการถามว่าอาคารในภาพอยู่ที่ไหนครับ
+
+### Coding models
+
+ถ้าเป็น code ผมอยากกำหนดงานให้เล็กพอที่จะอธิบายผลที่ต้องการได้ครับ
+
+ตัวอย่างคือ function แปลงข้อความ duration เป็นจำนวนวินาที หรือมี function อยู่แล้วแต่ test ชี้ว่า boundary case หนึ่งยังพลาด Input คือ specification, code ที่เกี่ยวข้อง และ tests ส่วน output คือ implementation หรือ patch ที่ model เสนอ
+
+`gemma4:12b` เป็นตัวอย่างของ model ที่รองรับงาน code และรับ image input ได้ด้วยครับ
+
+งานแก้ส่วนเล็ก ๆ มีผลให้คุณเปิดอ่านได้ แต่ถ้าขอให้เข้าใจทั้ง repository ก็เพิ่มปัญหาอีกแบบครับ Model ต้องหาไฟล์ที่เกี่ยวข้อง แล้วเก็บข้อมูลให้พอใน context งานเริ่มขยับไปสู่ tier ถัดไปแล้ว
+
+## Tier 4: let the model use tools
+
+### Short tool workflows
+
+Tool calling คือการที่ model ขอเรียก function แล้ว application เป็นผู้รันและส่งผลกลับไปครับ
+
+เป้าหมายอาจเล็กแค่หา TODO comments ใน project แล้วจัดกลุ่มตามไฟล์ Model ต้องมี tools สำหรับดู folders อ่านไฟล์ และเขียน checklist
+
+<MermaidDiagram chart={`flowchart TD
+  A[Task and tool definitions] --> B[Local model]
+  B --> C{Tool requested?}
+  C -->|Yes| D[Application checks and runs tool]
+  D --> E[Tool result joins conversation]
+  E --> F{Time and step budget left?}
+  F -->|Yes| B
+  F -->|No| G[Stop with current result]
+  C -->|No| G
+`} />
+
+การรองรับ tool calling ไม่ได้ทำให้ model เข้าถึงไฟล์เองนะครับ Application เป็นผู้ให้ functions แล้วก็กำหนดว่าแต่ละ function ทำอะไรได้บ้าง
+
+### Longer agent tasks
+
+ทีนี้สมมุติว่าคุณขอให้แก้ bug เปลี่ยนไฟล์ รัน tests อ่าน error แล้วลองแก้ใหม่ การวนหลายรอบแบบนี้คือ agent workflow ครับ
+
+แต่ละรอบเพิ่ม conversation history ทั้ง tool definitions เนื้อหาไฟล์ และ test output ใช้ context ร่วมกัน การให้เขียน code snippet จึงใช้เวลาคนละแบบกับการรอให้แก้ไฟล์แล้วรัน tests หลายรอบ
+
+Tier นี้รันแบบ local ได้ครับ แต่ต้องการทั้งทรัพยากรเครื่องและความสามารถของ model เพิ่มขึ้น Memory ช่วยให้มีพื้นที่สำหรับ model ใหญ่และ context ยาวขึ้น ยังไม่ได้รับประกันว่า agent จะเลือกแก้ถูกจุดหรือจบงานไว
+
+Thinking mode เป็นอีก setting หนึ่ง ไม่ใช่ model คนละประเภทครับ Model ที่รองรับใช้ tokens เพิ่มเพื่อ reasoning ได้ บางงานอาจช่วย บางงานก็เพิ่มเวลารอ และยังเติมข้อมูลที่ไม่มีใน input หรือความรู้ที่เรียนมาไม่ได้อยู่ดี
+
+## How much memory are we talking about?
+
+ถ้าพูดถึง Apple Silicon ผมมองช่วงคร่าว ๆ แบบนี้ครับ ตารางนี้เป็นภาพสำหรับวางแผน ยังไม่ใช่ minimum requirements หรือผลวัดความเร็ว Variant, quantization, context และ apps ที่เปิดอยู่ ล้วนเปลี่ยนได้ว่าจะเหลือพื้นที่แค่ไหน
+
+| Unified memory | งานที่พอใช้เป็นกรอบคร่าว ๆ | ข้อจำกัดหลัก |
+| --- | --- | --- |
+| 8 GB | Embedding search และ text model เล็กประมาณ 0.8B ถึง 2B | เหลือพื้นที่ให้ apps อื่นหรือ input ยาวไม่มาก |
+| 16 GB | งาน text สั้น ๆ กับ model เล็กประมาณ 4B ถึง 9B ใน variant ที่มีพื้นที่พอ | Context ต้องแชร์ memory กับ model |
+| 24–32 GB | มีพื้นที่เพิ่มให้ model ราว 9B ถึง 12B, image input และ tool workflow สั้น ๆ | History ที่ยาวยังใช้ memory ส่วนที่เหลือได้มาก |
+| 64 GB ขึ้นไป | มีพื้นที่ลอง quantized model ราว 27B ถึง 31B และ context ใหญ่ขึ้น | ความจุ memory อย่างเดียวยังบอกความเร็วไม่ได้ |
+
+อย่ามองแต่ละแถวเป็นเส้นแบ่ง tier แบบตายตัวนะครับ Vision model เล็กอาจใช้บนเครื่องที่ memory น้อยกว่านั้นได้ ส่วน model เล็กที่ต้องอ่าน conversation ยาวก็ใช้ทรัพยากรเยอะขึ้นได้เหมือนกัน
+
+บน Apple Silicon ฝั่ง CPU กับ GPU แชร์ unified memory ครับ ส่วนเครื่องที่ใช้ discrete GPU มี VRAM แยกจาก system RAM เครื่องที่มี RAM 32 GB และ VRAM 8 GB จึงมี budget ฝั่ง GPU ต่างจาก Mac ที่มี unified memory 32 GB
+
+Quantization ลด precision ของ weights เพื่อใช้ memory น้อยลง แต่ยังต้องเผื่อ context และ runtime buffers ด้วยครับ ขนาด download จึงยังบอก memory ทั้งหมดไม่ได้ CPU offloading อาจช่วยให้รันได้เมื่อ GPU memory ไม่พอ แต่เวลารออาจเพิ่มขึ้นมาก
+
+## Where I would draw the line
+
+ผมมองว่า local model มีงานให้ทำหลายแบบครับ Embedding ช่วยค้นเอกสาร Generative model ช่วยทำงานกับข้อความ Vision model อ่านภาพ ส่วน model ที่รองรับ tools ก็ร่วมทำงานหลายขั้นผ่าน application ได้
+
+ผมไม่ได้คาดหวังว่าทุกงานจะให้ประสบการณ์เหมือนกันบน laptop เครื่องเดียว ค้นโน้ตกับให้ agent ซ่อม repository มีงานเบื้องหลังต่างกันเยอะ สำหรับผม ความต่างของงานสำคัญกว่าการโหลด model ที่ใหญ่ที่สุดให้ได้ครับ
