@@ -1,0 +1,186 @@
+---
+title: 'What can you actually run with local model'
+description: 'Local models by workload tier: search, text, images, code, and agents. What each type does, where it struggles, and rough memory ranges.'
+pubDate: '2026-10-25'
+tags: ['AI', 'Software Engineering', 'LLM']
+heroImage: '/assets/images/blogs/local-ai-workload-notes/hero.png'
+language: 'en'
+translationSlug: 'local-ai-workload-notes-th'
+---
+
+import MermaidDiagram from '../../components/blog/MermaidDiagram.astro';
+
+{/* IMAGE PROMPT (hero.png): Flat vector editorial laptop with a model cube, documents, memory modules and an engineer. Light ivory background, soft shadows, navy, teal and orange. Exact label: LOCAL AI, spell exactly. No other text, meta/style words, duplicate labels, boxes or typos. No photorealism. */}
+
+## What do you want the model to do?
+
+When I think about running a model locally, I want a fairly simple answer. Can it help me search my notes? Read a receipt? Write a small function? How much machine do those jobs need?
+
+I would split the work into four tiers. They describe what we ask the model to do, rather than rank model quality. One model can cover several tiers. An embedding model has a different job from a chat model, even when both run on the same laptop.
+
+These are workload notes, not benchmark results from my machine.
+
+| Tier | The job | What you get back |
+| --- | --- | --- |
+| 1. Search | Find text related to a question | Relevant passages from your files |
+| 2. Text | Explain, rewrite, summarise, or extract | A draft, summary, or structured fields |
+| 3. Images and code | Read visual input or work on a small piece of code | Image details or a code change |
+| 4. Tools and agents | Use functions to complete several steps | A tool result or a changed artifact |
+
+<MermaidDiagram chart={`mindmap
+  root((Local model workloads))
+    Tier 1 - Search
+      Embeddings
+      Find related notes
+    Tier 2 - Text
+      Chat and drafts
+      Summaries
+      Structured fields
+    Tier 3 - Images and code
+      Read receipts
+      Describe screenshots
+      Edit small functions
+    Tier 4 - Tools and agents
+      Call a function
+      Read project files
+      Edit and run tests
+`} />
+
+## Tier 1: search your own files
+
+### Embedding models
+
+The goal here is to find something you already have.
+
+Suppose you have notes about API retries. You search for how to avoid processing a request twice. The matching paragraph might use the word idempotency instead. Semantic search tries to find related meaning, even when the wording differs.
+
+An embedding model turns text into a list of numbers called a vector. Your application compares the question vector with the document vectors, then returns the matching text.
+
+<MermaidDiagram chart={`flowchart LR
+  A[Your documents] --> B[Split into chunks]
+  B --> C[Embedding model]
+  C --> D[Stored vectors and source text]
+  E[Your question] --> F[Same embedding model]
+  D --> G[Compare vectors]
+  F --> G
+  G --> H[Return relevant passages]
+`} />
+
+`embeddinggemma` is one example. It has 300M parameters, and its default Ollama download is around 622 MB. It is meant for jobs such as retrieval and similarity search. It does not write a chat reply.
+
+This is where I would separate two features that often get bundled together:
+
+- Search returns a passage and its file name.
+- RAG adds a generation step that writes an answer using retrieved passages.
+
+You can have useful local search without the second part. The limit is that a related paragraph may still miss the answer. How the documents are split also affects what search can find.
+
+## Tier 2: work with text you provide
+
+### Chat and writing
+
+A small generative model can act as a text helper. The goal is to explain an idea, rewrite a message, or turn rough notes into a draft.
+
+For example, you provide a paragraph about a failed API request and ask for a shorter status update. The model already has the facts it needs in the input. That is a different task from asking it for the latest framework release from memory.
+
+Models such as the smaller Qwen 3.5 variants belong in this discussion. A 2B model has about two billion parameters. The number describes size, not a guaranteed level of knowledge.
+
+My expectation for this tier is a draft I can read and edit. I would not treat a fluent answer as proof that the model knows a recent or specialist fact.
+
+### Summarisation
+
+Here the goal is to reduce how much text you need to read.
+
+Imagine a meeting note with decisions, open questions, and owners. A useful output might be a short recap plus the unresolved questions. The model reorganises supplied information instead of having to know the meeting itself.
+
+The main constraint is whether the input fits in the configured context. Context includes the input and generated tokens. A model that supports a large context does not mean the local runtime has allocated that much memory.
+
+### Structured extraction
+
+Extraction has a different output. You want fields your application can use.
+
+Suppose a delivery complaint includes an order number, a date, and a requested outcome. A model can turn that message into a ticket record. A JSON schema defines the expected fields and types.
+
+{/* IMAGE PROMPT (validation.png): Flat vector conceptual illustration with two cards on a developer desk. Light ivory background, soft shadows, navy, teal and orange. Exact labels: VALID JSON and CHECK THE FACTS, spell exactly. Left numeric field 420, right numeric field 240. Green braces and checkmark, orange magnifying glass. No other words, meta/style text, duplicate boxes or labels, or typos. No photorealism. */}
+
+![The JSON contains 420 while the source shows 240.](/assets/images/blogs/local-ai-workload-notes/validation.png)
+
+There is still a small but important limit. Valid JSON can contain a wrong value. Schema validation checks the shape. Comparing the fields with the message checks their meaning.
+
+For me, the appeal of this tier is quite ordinary. Less copying, less reformatting, and a shorter first draft. It does not need to replace a whole workflow to be useful.
+
+## Tier 3: read images and work on small code tasks
+
+### Vision models
+
+A vision model accepts an image along with your question. Its goal might be to read a receipt, describe a screenshot, or extract values from a chart.
+
+Suppose you have a receipt image. You ask for the merchant, line items, and total. That is image reading combined with extraction from tier 2.
+
+Qwen 3.5 and Gemma 4 include models with image input. The same model may support both text and vision. A separate model is not always needed for each task.
+
+The difficult part is the input itself. Small text, blur, layout, and language affect the result. Reading an English receipt does not tell us how well the model handles a Thai invoice. Describing what is visible also gives less room for guessing than identifying an unknown place in a photo.
+
+### Coding models
+
+For code, I would keep the goal small enough to describe.
+
+For example, a function should convert a duration string into seconds. Or a function already exists, and a failing test shows a boundary case it misses. The input is the specification, relevant code, and tests. The output is a proposed implementation or patch.
+
+`gemma4:12b` is one example of a model with coding support. It also accepts image input.
+
+A small edit gives you a result you can inspect. Asking the same model to understand a whole repository adds a different problem. It must find the relevant files and keep enough of them in context. That moves us towards the next tier.
+
+## Tier 4: let the model use tools
+
+### Short tool workflows
+
+Tool calling means the model can request a function. Your application runs it and sends the result back.
+
+The goal could be as small as finding all TODO comments in a project and grouping them by file. The model needs tools to list folders, read files, and write a checklist.
+
+<MermaidDiagram chart={`flowchart TD
+  A[Task and tool definitions] --> B[Local model]
+  B --> C{Tool requested?}
+  C -->|Yes| D[Application checks and runs tool]
+  D --> E[Tool result joins conversation]
+  E --> F{Time and step budget left?}
+  F -->|Yes| B
+  F -->|No| G[Stop with current result]
+  C -->|No| G
+`} />
+
+The model does not gain file access just because it supports tool calling. The application provides the functions and controls what they can do.
+
+### Longer agent tasks
+
+Now imagine asking the model to fix a bug, change files, run tests, read the failure, and try again. That repeated loop is the agent workflow.
+
+Each round adds conversation history. Tool definitions, file contents, and test output all use context. There is also a difference between generating a code snippet and waiting through several edit-and-test rounds.
+
+This tier can run locally, but it asks more of the machine and the model. More memory helps with larger models and longer context. It does not guarantee that the agent will choose the right edit or finish quickly.
+
+Thinking mode is another setting here, not a separate type of model. It lets supported models spend more tokens reasoning. That can help some tasks and add time to others. It cannot supply facts missing from the input or learned knowledge.
+
+## How much memory are we talking about?
+
+I would use the following as rough planning ranges for an Apple Silicon machine. They are not minimum requirements or measured speed claims. The model variant, quantization, context, and other open apps can change what fits.
+
+| Unified memory | A rough workload range | Main constraint |
+| --- | --- | --- |
+| 8 GB | Embedding search and small text models around 0.8B to 2B | Little room for other apps or long input |
+| 16 GB | Short text work with small models, roughly 4B to 9B where the variant fits | Context competes with model memory |
+| 24–32 GB | More room for models around 9B to 12B, image input, and short tool workflows | Long histories can still use the remaining memory |
+| 64 GB or more | More room to explore quantized models around 27B to 31B and larger context | Memory capacity alone does not tell you speed |
+
+These are not gates between tiers. A small vision model may fit on a smaller machine. A long conversation can make a smaller model demanding too.
+
+On Apple Silicon, CPU and GPU share unified memory. With a discrete GPU, VRAM and system RAM are separate. A computer with 32 GB system RAM and 8 GB VRAM does not have the same GPU memory budget as a Mac with 32 GB unified memory.
+
+Quantization stores weights using lower precision to reduce memory use. The weights still need space alongside context and runtime buffers. This is why download size alone cannot tell you the total requirement. CPU offloading can help a model run when GPU memory is short, but may make waiting much longer.
+
+## Where I would draw the line
+
+My view is that local models have several useful, separate jobs. Embeddings help find documents. Generative models help work with text. Vision models read images. Tool-capable models can take part in a workflow that the application runs.
+
+I would not expect all of those jobs to feel the same on one laptop. Searching notes and asking an agent to repair a repository have very different amounts of work behind them. That difference matters more to me than having the largest model that happens to load.

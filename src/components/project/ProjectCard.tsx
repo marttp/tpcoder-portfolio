@@ -48,24 +48,30 @@ const ExternalIcon = () => (
 const ProjectCard = ({ project }: { project: ProjectItem }): JSX.Element => {
   const langStyles = languageBadgeStyles[project.language];
   const isLocal = !!project.slug;
+  const publicGitHub = project.privateRepository ? undefined : project.github;
   const titleHref = isLocal
     ? `/project/${project.slug}/`
-    : project.github || (project.mediumSlug ? `${MEDIUM_BASE_URL}${project.mediumSlug}` : "#");
+    : publicGitHub || (project.mediumSlug ? `${MEDIUM_BASE_URL}${project.mediumSlug}` : undefined);
 
   return (
     <div class="h-full flex flex-col p-4 rounded-lg border bg-slate-50 border-slate-200 dark:bg-background-dark dark:border-slate-700">
       {/* Title */}
-      <a
-        href={titleHref}
-        target={isLocal ? undefined : "_blank"}
-        rel={isLocal ? undefined : "noopener noreferrer"}
-        class="block text-lg font-medium text-black hover:underline dark:text-primary-light mb-1"
+      <Show
+        when={titleHref}
+        fallback={<span class="block text-lg font-medium text-black dark:text-primary-light mb-1">{project.title}</span>}
       >
-        {project.title}
-        <Show when={!isLocal}>
-          <ExternalIcon />
-        </Show>
-      </a>
+        <a
+          href={titleHref}
+          target={isLocal ? undefined : "_blank"}
+          rel={isLocal ? undefined : "noopener noreferrer"}
+          class="block text-lg font-medium text-black hover:underline dark:text-primary-light mb-1"
+        >
+          {project.title}
+          <Show when={!isLocal}>
+            <ExternalIcon />
+          </Show>
+        </a>
+      </Show>
 
       {/* Language Badge */}
       <span
@@ -100,14 +106,14 @@ const ProjectCard = ({ project }: { project: ProjectItem }): JSX.Element => {
           {formatDate(project.pubDate)}
         </p>
         <div class="flex items-center gap-3">
-          <Show when={project.github}>
+          <Show when={publicGitHub}>
             <a
-              href={project.github}
+              href={publicGitHub}
               target="_blank"
               rel="noopener noreferrer"
               class="text-xs text-gray-500 hover:text-gray-700 dark:text-gray-500 dark:hover:text-gray-300"
             >
-              {project.privateRepository ? "GitHub (private)" : "GitHub"}
+              GitHub
             </a>
           </Show>
           <Show when={project.mediumSlug}>
