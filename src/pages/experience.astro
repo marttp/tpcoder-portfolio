@@ -241,12 +241,7 @@ function calcDuration(start: string, end: string): string {
                     )}
                   </div>
 
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-3">
-                    <span>{formatDate(edu.startDate)} - {formatDate(edu.endDate)}</span>
-                    <span class="text-gray-300 dark:text-gray-600">|</span>
-                    <span class="font-medium text-gray-600 dark:text-gray-300">{calcDuration(edu.startDate, edu.endDate)}</span>
-                  </div>
-
+                  <h3 class="text-sm font-medium text-gray-600 dark:text-gray-300 mb-3">Key areas of study</h3>
                   <div class="flex flex-wrap gap-2">
                     {edu.courses.map((course) => (
                       <span class="px-3 py-1 text-xs font-medium rounded-full bg-primary-light/10 text-primary-dark dark:text-primary-light dark:bg-primary-light/10 border border-primary-light/20 dark:border-primary-light/20">
