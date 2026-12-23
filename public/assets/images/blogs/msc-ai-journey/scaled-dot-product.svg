@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 442" font-family="Arial, sans-serif"><title>Scaled dot-product attention</title><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#536784" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="540" height="442" rx="14" fill="#f5f8ff"/>
+<rect x="0" y="0" width="540" height="46" rx="0" fill="#112848"/>
+<text x="19" y="30" text-anchor="start" font-size="20" font-weight="700" fill="#ffffff">Scaled dot-product attention</text>
+<rect x="28" y="67" width="134" height="40" rx="7" fill="#e2eaff"/>
+<text x="95.0" y="93" text-anchor="middle" font-size="17" font-weight="700" fill="#3155c6">Query (Q)</text>
+<rect x="190" y="67" width="134" height="40" rx="7" fill="#e2eaff"/>
+<text x="257.0" y="93" text-anchor="middle" font-size="17" font-weight="700" fill="#3155c6">Keys (K)</text>
+<rect x="369" y="67" width="145" height="40" rx="7" fill="#ffe6ca"/>
+<text x="441.5" y="93" text-anchor="middle" font-size="17" font-weight="700" fill="#bb4c13">Values (V)</text>
+<path d="M95 107V132" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M257 107V132" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="28" y="134" width="296" height="66" rx="7" fill="#e2eaff"/>
+<text x="176" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#3155c6">Dot products</text>
+<text x="176" y="184" text-anchor="middle" font-size="16" font-weight="500" fill="#112848">Divide by √(key dimension)</text>
+<path d="M176 200V226" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="28" y="228" width="296" height="40" rx="7" fill="#c9f2e8"/>
+<text x="176.0" y="254" text-anchor="middle" font-size="17" font-weight="700" fill="#00796f">Softmax</text>
+<path d="M176 268V292" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<path d="M441 107V292" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="28" y="294" width="296" height="40" rx="7" fill="#c9f2e8"/>
+<text x="176.0" y="320" text-anchor="middle" font-size="17" font-weight="700" fill="#00796f">Weights (sum = 1)</text>
+<rect x="369" y="294" width="145" height="40" rx="7" fill="#ffe6ca"/>
+<text x="441.5" y="320" text-anchor="middle" font-size="17" font-weight="700" fill="#bb4c13">Value vectors</text>
+<path d="M176 334V354H441V334" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round"/>
+<path d="M270 354V377" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="85" y="379" width="370" height="40" rx="7" fill="#112848"/>
+<text x="270.0" y="405" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Weighted sum of value vectors</text>
+</svg>
