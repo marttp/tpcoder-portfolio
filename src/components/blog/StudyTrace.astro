@@ -1,0 +1,34 @@
+---
+interface Props {
+  title: string;
+  paths: [string, string[], string][];
+}
+const { title, paths } = Astro.props;
+---
+<figure lang="en" class="not-prose trace">
+  <figcaption>{title}</figcaption>
+  {paths.map(([label, steps, result], i) => (
+    <details open={i === 0}>
+      <summary>{label}</summary>
+      <ol>
+        {steps.map(step => <li>{step}</li>)}
+      </ol>
+      <div class="result">{result}</div>
+    </details>
+  ))}
+</figure>
+<style>
+  .trace {margin:1.75rem 0; background:#101b36; color:#f5f7ff; border-radius:1rem; padding:1.2rem; font-size:1rem; line-height:1.6; overflow-wrap:anywhere}
+  figcaption {font-weight:700; font-size:1.12rem; margin-bottom:.7rem}
+  details {border-top:1px solid #425178}
+  summary {cursor:pointer; padding:.7rem 0; color:#a8cbff; font-weight:600}
+  summary:hover,summary:focus-visible {color:white; text-decoration:underline}
+  ol {display:flex; gap:1.6rem; margin:.3rem 0 .7rem; padding:0; list-style:none}
+  li {position:relative; flex:1; min-width:0; padding:.7rem; text-align:center; align-content:center; border:1px solid #627cba; background:#20345d; border-radius:.5rem}
+  li + li::before {content:"→";position:absolute;right:calc(100% + .25rem);width:1.1rem;top:50%;transform:translateY(-50%); color:#90dedd}
+  .result {color:#a4f0db; margin-bottom:1rem}
+  @media(max-width:650px) {
+    ol {flex-direction:column}
+    li + li::before {content:"↓";top:-.86rem;left:calc(50% - .55rem)}
+  }
+</style>
