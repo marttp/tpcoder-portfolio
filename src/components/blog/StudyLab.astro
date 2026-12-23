@@ -1,0 +1,89 @@
+---
+interface Props { mode: 'threshold' | 'temperature' | 'gradient' }
+const {mode} = Astro.props;
+const config = {
+  temperature: ['Next-token sampling','Temperature',0.1,2,0.1,1,'Toy vocabulary · logits 3, 2, 1. Move the slider to change the probability of each token.'],
+  threshold: ['Precision and recall','Decision threshold',0.1,0.9,0.05,0.6,'Six scores with known labels. Filled cells are predicted positive. The actual labels stay fixed.'],
+  gradient: ['One gradient descent step','Learning rate',0,1.2,0.05,0.25,'Start at w = 0. The target is 2. Change the step size and watch the loss.']
+} as const;
+const [title,label,min,max,step,value,description] = config[mode];
+const examples = [[.95,1],[.85,1],[.70,0],[.60,1],[.50,0],[.10,0]];
+---
+<figure class="not-prose lab" data-study-lab={mode} lang="en">
+  <figcaption>{title}</figcaption>
+  <div>{description}</div>
+  <label>{label} <output>{value}</output>
+    <input type="range" min={min} max={max} step={step} value={value}/>
+  </label>
+  {mode==='threshold' && <div class="scores">{examples.map(([score,actual])=>
+    <div data-score={score} data-actual={actual} class:list={{picked:score>=value}}>
+      <b>{score.toFixed(2)}</b><br/>{actual?'Yes':'No'}
+    </div>)}</div>}
+  {mode==='temperature' && ['tea','coffee','water'].map((word,i)=>
+    <div class="token"><b>{word}</b><meter min="0" max="1" value={[.665,.245,.09][i]} aria-label={word}></meter><span>{['66.5%','24.5%','9.0%'][i]}</span></div>)}
+  {mode==='gradient' && <div class="track"><span class="target">Target</span><span class="weight">w</span></div>}
+  <div class="answer" aria-live="polite">{mode==='threshold'?'Precision 3/4 · Recall 3/3':mode==='gradient'?'New weight 1 · Loss 4 → 1':'Most likely token: tea'}</div>
+</figure>
+<script>
+  function setupStudyLabs(){
+    document.querySelectorAll<HTMLElement>('[data-study-lab]').forEach(lab=>{
+      if(lab.dataset.ready) return;
+      lab.dataset.ready='true';
+      const range=lab.querySelector('input')!;
+      const answer=lab.querySelector('.answer')!;
+      function update(){
+        const x=range.valueAsNumber;
+        lab.querySelector('output')!.value=x.toFixed(2);
+        if(lab.dataset.studyLab==='threshold'){
+          let hits=0,selected=0,positives=0;
+          lab.querySelectorAll<HTMLElement>('[data-score]').forEach(cell=>{
+            const yes=Number(cell.dataset.actual),pick=Number(cell.dataset.score)>=x;
+            positives+=yes;
+            cell.classList.toggle('picked',pick);
+            cell.setAttribute('aria-label',cell.dataset.score+' · actual '+(yes?'yes':'no')+' · predicted '+(pick?'yes':'no'));
+            if(pick){hits+=yes;selected++}
+          });
+          answer.textContent='Precision '+hits+'/'+selected+' ('+Math.round(100*hits/selected)+'%) · Recall '+hits+'/'+positives+' ('+Math.round(100*hits/positives)+'%)';
+        }else if(lab.dataset.studyLab==='temperature'){
+          const weights=[3,2,1].map(n=>Math.exp((n-3)/x));
+          const sum=weights.reduce((a,b)=>a+b,0);
+          lab.querySelectorAll('.token').forEach((row,i)=>{
+            const p=weights[i]/sum;
+            row.querySelector('meter')!.value=p;
+            row.querySelector('span')!.textContent=(100*p).toFixed(1)+'%';
+          });
+          answer.textContent='Chance of a token other than tea: '+(100*(1-weights[0]/sum)).toFixed(1)+'%';
+        }else{
+          const w=4*x;
+          lab.querySelector<HTMLElement>('.weight')!.style.left=(100*w/5)+'%';
+          answer.textContent='New weight '+w.toFixed(2)+' · Loss 4.00 → '+((w-2)**2).toFixed(2);
+        }
+      }
+      range.addEventListener('input',update);
+      update();
+    });
+  }
+  setupStudyLabs();
+  document.addEventListener('astro:page-load',setupStudyLabs);
+</script>
+<style>
+.lab{background:#eef4ff;color:#172e50;border:1px solid #c7d7f5;border-radius:1rem;margin:1.75rem 0;padding:clamp(.75rem,3vw,1.4rem);font-size:1rem;line-height:1.5;font-variant-numeric:tabular-nums}
+figcaption,.answer{font-weight:700}
+figcaption{font-size:1.2rem;margin-bottom:.35rem}
+label{display:block;margin:1rem 0;font-weight:600}
+output{float:right;color:#2343ae}
+input{display:block;width:100%;height:2rem;accent-color:#2549d2;cursor:pointer}
+.scores,.token{display:grid;gap:.3rem;text-align:center}
+.scores{grid-template-columns:repeat(6,1fr);font-size:clamp(.78rem,2.5vw,1rem)}
+.scores div{background:white;border:1px solid #bfcce5;padding:.4rem 0;border-radius:.4rem}
+.scores .picked{background:#2045bf;color:white;border-color:#2045bf}
+.token{grid-template-columns:4rem 1fr 4rem;align-items:center;margin:.45rem 0;text-align:left}
+meter{width:100%;height:1.5rem}
+.track{position:relative;height:2px;background:#798ab1;margin:3rem 1rem}
+.track span{position:absolute;transform:translateX(-50%);font-weight:700}
+.target{left:40%;top:.45rem;color:#006355}
+.weight{left:20%;bottom:.45rem;color:#2246cd}
+.track span::after{content:"";position:absolute;left:50%;width:11px;height:11px;border-radius:50%;transform:translateX(-50%);background:currentColor}
+.target::after{top:-12px}.weight::after{bottom:-12px}
+.answer{margin-top:1rem;color:#103994}
+</style>
