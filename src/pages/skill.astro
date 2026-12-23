@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/BaseLayout.astro';
-import SectionTitle from '../components/SectionTitle';
 import SkillBubbles from '../components/skills/SkillBubbles';
 import CertifiedContainer from '../components/skills/CertifiedContainer';
 import skills from '../data/skills.json';
@@ -9,18 +8,28 @@ import certified from '../data/certified.json';
 
 <Layout
   title="Skills"
-  description="My abilities which able to use in daily basis to made the impact to organization"
+  description="Thanaphoom Babparn’s experience in payment systems, distributed services and cloud infrastructure, plus AI and data science projects."
 >
-  <SectionTitle title="Skills" />
-  <div>
-    <SkillBubbles label="Career Target" skills={skills.careerTarget} />
-    <SkillBubbles label="Domain of interest" skills={skills.domain} />
-    <SkillBubbles label="Technical Skills" skills={skills.technical} />
-    <SkillBubbles label="AI Engineering" skills={skills.aiEngineering} />
-    <SkillBubbles label="AI Coding Tools" skills={skills.aiCodingTools} />
-    <SkillBubbles label="Relevant Skills" skills={skills.relevant} />
-    <SkillBubbles label="Languages" skills={skills.languages} />
-    <SkillBubbles label="Other Skills" skills={skills.other} />
-    <CertifiedContainer label="Certified" certifiedList={certified} />
+  <div class="mx-auto max-w-5xl max-sm:-mx-4 lg:py-6">
+    <h1 class="mb-10 text-4xl font-bold tracking-tight sm:text-5xl">Skills</h1>
+    {skills.map(({ title, description, link, groups }) => (
+      <section class="border-t border-zinc-200 py-8 dark:border-zinc-700">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-2xl font-bold tracking-tight">{title}</h2>
+          {link && (
+            <a class="font-medium text-emerald-800 hover:underline dark:text-primary-light" href={link.href}>
+              {link.label} <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
+        {description && <p class="mt-3 max-w-prose leading-relaxed text-zinc-700 dark:text-zinc-300">{description}</p>}
+        <div class="mt-6 space-y-5">
+          {Object.entries(groups).map(([label, items]) => (
+            <SkillBubbles label={label} skills={items} />
+          ))}
+        </div>
+      </section>
+    ))}
+    <CertifiedContainer label="Certifications" certifiedList={certified} />
   </div>
 </Layout>
