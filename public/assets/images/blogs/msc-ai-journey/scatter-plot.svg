@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 222" font-family="Arial, sans-serif"><title>Scatter plot</title><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="#536784" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="330" height="222" rx="14" fill="#f5f8ff"/>
+<rect x="0" y="0" width="330" height="46" rx="0" fill="#112848"/>
+<text x="19" y="30" text-anchor="start" font-size="20" font-weight="700" fill="#ffffff">Scatter plot</text>
+<path d="M33 78H307" fill="none" stroke="#d9e2f3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M33 112H307" fill="none" stroke="#d9e2f3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M33 146H307" fill="none" stroke="#d9e2f3" stroke-width="1" stroke-linejoin="round"/>
+<path d="M33 64V180H307" fill="none" stroke="#536784" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="47" cy="161.0" r="5" fill="#00796f"/>
+<circle cx="59" cy="135.4" r="5" fill="#00796f"/>
+<circle cx="71" cy="156.8" r="5" fill="#00796f"/>
+<circle cx="83" cy="134.2" r="5" fill="#00796f"/>
+<circle cx="95" cy="152.6" r="5" fill="#00796f"/>
+<circle cx="107" cy="133.0" r="5" fill="#00796f"/>
+<circle cx="119" cy="143.4" r="5" fill="#00796f"/>
+<circle cx="131" cy="109.80000000000001" r="5" fill="#00796f"/>
+<circle cx="143" cy="126.2" r="5" fill="#00796f"/>
+<circle cx="155" cy="139.6" r="5" fill="#00796f"/>
+<circle cx="167" cy="108.0" r="5" fill="#00796f"/>
+<circle cx="179" cy="125.4" r="5" fill="#00796f"/>
+<circle cx="191" cy="90.8" r="5" fill="#00796f"/>
+<circle cx="203" cy="115.19999999999999" r="5" fill="#00796f"/>
+<circle cx="215" cy="119.6" r="5" fill="#00796f"/>
+<circle cx="227" cy="86.0" r="5" fill="#00796f"/>
+<circle cx="239" cy="109.4" r="5" fill="#00796f"/>
+<circle cx="251" cy="73.8" r="5" fill="#00796f"/>
+<circle cx="263" cy="94.2" r="5" fill="#00796f"/>
+<circle cx="275" cy="72.6" r="5" fill="#00796f"/>
+<circle cx="287" cy="83.0" r="5" fill="#00796f"/>
+<circle cx="299" cy="89.39999999999999" r="5" fill="#00796f"/>
+<text x="170" y="206" text-anchor="middle" font-size="15" font-weight="500" fill="#112848">X</text>
+<text x="16" y="82" text-anchor="middle" font-size="15" font-weight="500" fill="#112848">Y</text>
+</svg>
