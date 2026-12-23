@@ -1,79 +1,44 @@
-{
-  "careerTarget": [
-    "Backend Developer",
-    "Path of Staff/Principal Software Engineer",
-    "Solutions Architect"
-  ],
-  "domain": [
-    "FinTech",
-    "Entertainment",
-    "Retail",
-    "Non-profit organization"
-  ],
-  "technical": [
-    "Java 21+",
-    "Kotlin",
-    "Spring Boot",
-    "Spring WebFlux",
-    "Quarkus",
-    "Docker",
-    "Kubernetes",
-    "SQL",
-    "MongoDB",
-    "Redis",
-    "Kafka",
-    "JavaScript",
-    "TypeScript",
-    "Python",
-    "Go",
-    "Rust",
-    "Actix",
-    "Axum",
-    "Cassandra",
-    "Cadence Workflow",
-    "Temporal",
-    "Scala",
-    "Spark",
-    "AWS",
-    "Azure",
-    "GCP",
-    "Terraform",
-    "OpenTelemetry"
-  ],
-  "aiEngineering": ["ADK", "LangChain", "Spring AI", "RAG", "Qdrant", "pgvector", "MCP", "Semantic search"],
-  "aiCodingTools": ["Claude Code", "Codex", "OpenCode", "Cursor", "Cline", "Antigravity"],
-  "relevant": [
-    "RESTful",
-    "GraphQL",
-    "RSocket",
-    "gRPC",
-    "Publish/Subscribe",
-    "WebSocket",
-    "Event sourcing",
-    "CQRS",
-    "Reactive Programming",
-    "Distribute Systems",
-    "Cloud development",
-    "Cloud native architecture",
-    "Serverless architecture",
-    "Microservices",
-    "Domain-Driven Design",
-    "DevOps",
-    "CI/CD",
-    "Agile",
-    "Android development",
-    "Monitoring",
-    "Troubleshooting",
-    "Performance testing"
-  ],
-  "languages": ["Thai (Native)", "English (Work)", "Japanese (Basic)"],
-  "other": [
-    "Mentoring",
-    "Leadership",
-    "Team player",
-    "Communication",
-    "Problem solving",
-    "Fast learner",
-    "Self-motivated"
-  ]
-}
+[
+  {
+    "title": "Backend engineering",
+    "description": "At Coda, I build merchant payment APIs and webhooks. At PayPay, I worked on notification systems handling over 120 million push notifications a day.",
+    "link": { "href": "/experience", "label": "Work experience" },
+    "groups": {
+      "Payments": ["Merchant APIs", "Authorization and capture", "Payment provider integrations", "Tokenization", "3-D Secure", "Chargebacks", "PCI DSS data handling"],
+      "Distributed systems": ["System design", "Microservices", "Event-driven architecture", "Idempotency", "Retry strategies", "Publish/subscribe", "Event sourcing", "CQRS", "Domain-driven design"],
+      "APIs and messaging": ["REST", "GraphQL", "gRPC", "Webhooks", "WebSocket", "RSocket", "Apache Kafka", "Amazon SQS", "Cadence", "Temporal"],
+      "Languages": ["Java (JDK 25)", "Kotlin", "Python", "SQL", "Go", "Rust", "Scala", "TypeScript", "JavaScript", "Elixir"],
+      "Frameworks and platforms": ["Spring Boot", "Spring WebFlux", "Quarkus", "Reactive programming", "Node.js", "Phoenix", "Actix", "Axum", "Android"],
+      "Data systems": ["MySQL", "PostgreSQL", "Redis", "Cassandra", "Amazon Keyspaces", "MongoDB", "Apache Spark", "ETL pipelines"]
+    }
+  },
+  {
+    "title": "Cloud and reliability",
+    "description": "I’ve led load testing, tuned autoscaling for queue-based workloads and migrated live services with zero downtime.",
+    "groups": {
+      "Infrastructure": ["AWS", "AWS Lambda", "Azure", "Google Cloud", "Docker", "Kubernetes", "Terraform", "Cloud-native architecture", "Serverless architecture"],
+      "Production operations": ["OpenTelemetry", "Monitoring", "Troubleshooting", "Load testing", "Autoscaling", "Phased rollouts", "Zero-downtime migrations"],
+      "Build and delivery": ["CI/CD", "GitHub Actions", "TeamCity", "Gradle convention plugins", "Maven", "Build optimization", "End-to-end testing"]
+    }
+  },
+  {
+    "title": "AI and data science",
+    "description": "My MSc coursework and independent projects include a game research agent, a multi-agent order workflow and an analysis of A/B test results.",
+    "link": { "href": "/project", "label": "Explore projects" },
+    "groups": {
+      "AI agents": ["Tool calling", "Multi-agent systems", "Google ADK", "LangChain", "LangGraph", "Spring AI", "MCP", "Langfuse"],
+      "Search and retrieval": ["Retrieval-augmented generation (RAG)", "Embeddings", "Semantic search", "ChromaDB", "Qdrant", "pgvector"],
+      "Machine learning": ["Regression", "Classification", "Model evaluation", "Deep learning", "Time series forecasting", "GRUs", "AIOps", "AI ethics"],
+      "Applied analytics": ["pandas", "Matplotlib", "Seaborn", "Descriptive statistics", "Bayesian inference", "Hypothesis testing", "A/B testing"]
+    }
+  },
+  {
+    "title": "How I work",
+    "groups": {
+      "Technical leadership": ["Service ownership", "Architecture reviews", "Mentoring", "Technical interviews", "Developer onboarding", "Technical writing", "Cross-functional collaboration", "Agile delivery"],
+      "AI coding tools": ["Claude Code", "Codex", "OpenCode", "Cursor", "Cline", "Antigravity"],
+      "Spoken languages": ["Thai (native)", "English (professional working proficiency)", "Japanese (basic)"],
+      "Career interests": ["Staff and principal engineering", "Solutions architecture", "FinTech", "Entertainment", "Retail", "Nonprofits"]
+    }
+  }
+]
