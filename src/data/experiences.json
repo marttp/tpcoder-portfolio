@@ -114,14 +114,29 @@
   ],
   "education": [
     {
+      "school": "Udacity Institute of AI & Technology",
+      "website": "https://woolf.university/id/4402125849",
+      "degree": "Master of Science",
+      "fieldOfStudy": "Artificial Intelligence",
+      "images": [
+        "/assets/images/blogs/msc-ai-journey/woolf-graduate.jpg"
+      ],
+      "courses": [
+        "Intelligent Systems",
+        "Machine Learning",
+        "Deep Learning",
+        "Applied Data Analytics",
+        "Ethical AI Practices",
+        "AI Ops Engineer"
+      ]
+    },
+    {
       "school": "Rajamangala University of Technology Thanyaburi",
       "website": "https://cpe.engineer.rmutt.ac.th/",
       "degree": "Bachelor of Engineering (B.Eng.)",
       "fieldOfStudy": "Computer Engineering",
-      "startDate": "2015-08",
-      "endDate": "2019-03",
       "images": [
-        "https://portfolio.tpcoder.dev/assets/images/cpe-bachelor-graduate.webp"
+        "/assets/images/cpe-bachelor-graduate.webp"
       ],
       "courses": [
         "Data structures and Algorithms",

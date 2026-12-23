@@ -19,8 +19,8 @@ interface CertifiedResource {
 }
 
 const CertifiedContainer = (props: CertifiedContainerProps) => (
-    <div class="my-10">
-        <h3 class="text-lg font-bold mb-2">{props.label}</h3>
+    <div class="border-t border-zinc-200 py-8 dark:border-zinc-700">
+        <h2 class="text-2xl font-bold tracking-tight mb-6">{props.label}</h2>
         <div class="flex flex-wrap gap-2">
             <For each={props.certifiedList}>
                 {(certified) => {
@@ -29,7 +29,7 @@ const CertifiedContainer = (props: CertifiedContainerProps) => (
                         href={certified.resources[0]?.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="bg-primary-light text-text py-2 px-4 rounded-full text-sm hover:bg-primary-dark hover:text-white transition-colors"
+                        class="block border border-zinc-300 dark:border-zinc-700 py-2 px-3 rounded-md text-sm hover:underline"
                     >
                         {certified.name}{isExpired ? ' [EXPIRED]' : ''}
                     </a>)

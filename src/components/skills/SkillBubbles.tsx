@@ -6,17 +6,17 @@ interface SkillBubblesProps {
 }
 
 const SkillBubbles = (props: SkillBubblesProps) => (
-  <div class="my-10">
-    <h3 class="text-lg font-bold mb-2">{props.label}</h3>
-    <div class="flex flex-wrap gap-2">
+  <div class="grid items-start gap-2 lg:grid-cols-[14rem_1fr] lg:gap-6">
+    <h3 class="font-semibold lg:pt-1">{props.label}</h3>
+    <ul class="flex flex-wrap gap-2">
       <For each={props.skills}>
         {(skill) => (
-          <span class="bg-primary-light text-text py-2 px-4 rounded-full text-sm hover:animate-pulse text-center">
+          <li class="rounded-md bg-emerald-50 px-3 py-1 text-sm text-primary-dark dark:bg-emerald-950 dark:text-emerald-100">
             {skill}
-          </span>
+          </li>
         )}
       </For>
-    </div>
+    </ul>
   </div>
 );
 

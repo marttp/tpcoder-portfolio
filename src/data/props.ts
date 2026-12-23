@@ -80,8 +80,6 @@ export type EducationExperience = {
   degree: string;
   fieldOfStudy: string;
   images: string[];
-  startDate: string;
-  endDate: string;
   courses: string[];
 };
 
