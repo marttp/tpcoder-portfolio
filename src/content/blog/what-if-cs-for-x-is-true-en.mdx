@@ -1,0 +1,238 @@
+---
+title: 'What if CS for X is true?'
+description: 'What would you learn if computer science were part of your first course in law, medicine or finance? I compare six fields and the decisions people make in each.'
+pubDate: '2026-12-24'
+tags: ['Software Engineering', 'Computer Science', 'AI', 'Education', 'Career']
+heroImage: '/assets/images/blogs/cs-for-x/hero.webp'
+language: 'en'
+translationSlug: 'what-if-cs-for-x-is-true-th'
+---
+
+In [this Facebook post](https://www.facebook.com/tpcoder/posts/pfbid02jfPg3XWjNFm3i87X5C6L875RiCNRtkmr3Wvpaa2c4Wyf6NVGDr8KsgBXtBGy9qYZl), I asked what might happen if AI handled most of the implementation. More people might use computing in their daily work while keeping their job titles as accountants, financial analysts or doctors.
+
+[![My post in Thai. The red box highlights learning computer science as part of a professional degree.](/assets/images/blogs/cs-for-x/facebook-post.jpg)](https://www.facebook.com/tpcoder/posts/pfbid02jfPg3XWjNFm3i87X5C6L875RiCNRtkmr3Wvpaa2c4Wyf6NVGDr8KsgBXtBGy9qYZl)
+
+I want to expand on the part in the red box. **If we learned computer science alongside our own subject from day one, how much would the lessons change from one field to another?**
+
+Imagine three classes. In law, your lecturer asks you to find court decisions related to a case. In medicine, you get a report on a model that reads medical images. In accounting, you get two files and have to work out which transactions still need attention.
+
+All three groups can use AI to write code. Now imagine grading their work. How would the law students know which decisions their search missed? Whose images did the medical students use to test the model? When should the accounting students count two rows as one payment?
+
+Change X and you change which parts of CS help you answer the question. That’s the idea behind **CS for X** that I want to explore here.
+
+## CS for Lawyers and CS + X
+
+![Students comparing records in small groups](/assets/images/blogs/cs-for-x/classroom.webp)
+
+Two examples helped me see how differently you can bring these subjects together.
+
+Harvard designed [CS50’s Computer Science for Lawyers](https://cs50.harvard.edu/law/) for lawyers and law students. It covers computational thinking, algorithms, data structures, database design and cybersecurity. Students also get to use Python and SQL to answer questions with data.
+
+At the University of Illinois Urbana-Champaign, [CS + X](https://las.illinois.edu/admissions/faqs/csx) combines computer science with another subject in a single major. In [CS + Linguistics](https://catalog.illinois.edu/undergraduate/eng_las/computer-science-linguistics-bslas/), for example, students study both computing and how language works.
+
+If I had one course to teach law students, I’d have to choose which parts of computing would help them most in their legal work. With a whole degree, I could also plan the order of the courses. What should students learn in each field before they tackle a problem that needs both?
+
+These programmes show two ways to teach CS alongside another subject. My question goes a bit further. If AI can handle much of the implementation, which parts of computing could people use in their own professions?
+
+## What changes when we change X?
+
+![Students in medicine, law and transport review data on a laptop together](/assets/images/blogs/cs-for-x/fields.webp)
+
+I’ll ask the same three questions in six fields. **What decision does the person have to make? What can a program work out for them? How can they check its answer?**
+
+| X | Question at work | CS topics |
+| --- | --- | --- |
+| Law | How much relevant material did the search find? | Information retrieval |
+| Medicine | What does the test tell us about new patients? | Computer vision, model evaluation |
+| Accounting | Do these entries refer to the same payment? | Data modelling, matching algorithms |
+| Finance | How does the way we sample data affect the result? | Monte Carlo simulation, parallel computing |
+| Logistics | In what order can we deliver on time? | Graph algorithms, routing |
+| Urban planning | Who saves time when a bus leaves later? | Simulation, optimisation |
+
+The cases and numbers below are examples I made up to compare the decisions. As you read, think about a course you took in your own field. Where would you bring in CS?
+
+### Law — What did the search miss?
+
+![A legal researcher compares a printed court decision with search results](/assets/images/blogs/cs-for-x/law-search.webp)
+
+Suppose you have 100 court decisions. You’re looking for disputes about when a party received a notice. You search for the phrase *date of receipt* and get ten decisions. You read them and find that eight deal with the issue.
+
+How much of what the search returned was useful? You can answer that now. Eight out of ten, or 80%. In information retrieval, we call this **precision**.
+
+How many of the relevant decisions did you find?
+
+You can’t tell yet. One of the other 90 decisions might say that someone signed for a letter. Another might give the date of sending in one paragraph and the date of delivery in another. You need both paragraphs to see why the dates matter.
+
+For this exercise, suppose reviewers have read all 100 decisions. They agreed on what counts as relevant and found 20 that meet the criteria. Your search found eight of those 20. That gives you **recall** of 40%. The same eight decisions answer two different questions depending on what you divide by.
+
+You add more search terms. This time you get 30 decisions, 15 of them relevant. Precision drops to 50% and recall climbs to 75%. You now have 20 more decisions to read in exchange for seven more relevant ones, assuming you kept the original results.
+
+Would you run the same search if you needed one example for a class discussion and if you wanted to find decisions that might weaken your argument?
+
+I’d use this exercise to teach [precision and recall](https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf#page=192). Law students have a say in what counts as relevant in the first place. They can also explain what missing a decision might cost them.
+
+### Medicine — A new image or a new patient?
+
+![A researcher compares two OCT scans of the retina](/assets/images/blogs/cs-for-x/medical-imaging.webp)
+
+Here we also have a score to read. Before looking at it, I’d want to see how the team split the data.
+
+Suppose you have ten images from each of 100 patients. You want to know how well a model classifies images from people it has never seen. Here are two ways to split the same 1,000 images.
+
+| How we split the data | Training set | Test set |
+| --- | --- | --- |
+| By image within each patient | Eight images from each of 100 patients | Two more images from each of the same 100 patients |
+| By patient | All images from 80 patients | All images from the other 20 patients |
+
+Both give you 800 images for training and 200 for testing. If the report only lists the number of images, you can’t tell which test the team ran.
+
+Think of two slices taken very close together in one scan. They can look almost alike. If one goes into training and the other into testing, the score may give you too much confidence about how well the model will work on a new patient.
+
+[A study in Scientific Data](https://www.nature.com/articles/s41597-022-01618-6) looks at this kind of data leakage in optical coherence tomography, or OCT. This imaging method uses light to produce cross sections. The paper compares ways of splitting the images and shows how the choice can affect test accuracy.
+
+For our question, I’d use the second split and check that no patient ID appears in both sets. How well the model works at another hospital is a further question. The equipment and the way staff collect the images could differ.
+
+In the law example, we had to agree on what made a decision relevant. Here we have to agree on **what we mean by new**. A new image and a new patient call for different tests.
+
+### Accounting — What counts as one payment?
+
+![Two similar receipts sitting beside a single cup of coffee](/assets/images/blogs/cs-for-x/coffee.webp)
+
+Imagine a small coffee shop. At the end of the day, the shop has two orders for 100 baht each. The payment provider's file also has two rows for 100 baht each.
+
+The owner wants a little tool that compares the two files and tells them which orders still need attention. This kind of comparison is called reconciliation.
+
+An agent builds the first version. The totals agree. The screen is green.
+
+Now let's look at the references.
+
+![Orders A and B total 200 baht. Both provider rows refer to A and carry payment ID P7. B has no matching payment in this file.](/assets/images/blogs/cs-for-x/matches.svg)
+
+In this example, the provider assigns a unique ID to each successful payment. Its export accidentally included the same payment twice.
+
+We've got evidence of one payment for order A. We still don't know what happened to B. Maybe the customer paid in cash. Maybe the next file will tell us. All I can say is that I can't find B in this file.
+
+Before I remove duplicate IDs, I need to know **what one row represents**.
+
+- If each row represents a successful payment and the provider promises unique payment IDs, we can flag the repeated P7 for review.
+- If each row represents an event, a charge and a refund may share a payment ID. Dropping the second row could erase the refund.
+
+This is a data modelling question. The meaning of a row changes the rule we use to find duplicates.
+
+Now change one detail. We know A and B were each paid once. There are two different payment IDs, both for 100 baht. The file has no order references, times or other clues. How would you pair the records?
+
+There are two possible pairings. Both give the right total. If the program pairs the first order with the first payment, shuffle the payment rows and run it again. The answer changes even though the customers did exactly the same thing.
+
+When teaching matching algorithms, I’d want students to explain when the tool should return **not enough information to choose**. I’d also ask which reference they’d request from the provider to settle the question.
+
+### Finance — Which numbers should we sample together?
+
+![Comparing entries across two ledgers](/assets/images/blogs/cs-for-x/ledgers.webp)
+
+If changing the order of rows affects our accounting result, I’d question the matching rule. In a risk simulation, shuffling just one column can change what we’re trying to model.
+
+Suppose you’re studying a portfolio with half its value in A and half in B at the start of each day. I’ll use only two days so we can check every possible result by hand.
+
+| Day | Return on A | Return on B | Portfolio return |
+| --- | --- | --- | --- |
+| First | +4% | −4% | 0% |
+| Second | −4% | +4% | 0% |
+
+The exercise is to draw samples from these records many times to estimate how daily returns might vary. Using repeated random draws to estimate a result is one example of **Monte Carlo simulation**.
+
+If you pick a day at random and take the whole row, you always get 0%. Now draw the two returns independently, with each value equally likely. You get four equally likely pairs.
+
+- Both rise. The portfolio gains 4%.
+- A rises and B falls, or A falls and B rises. Both pairs give 0%.
+- Both fall. The portfolio loses 4%.
+
+The second method creates pairs that never occurred together in our sample. Both methods give an average return of 0%. Yet the chance of a loss is zero in the first model and 25% in the second.
+
+If the aim is to keep the relationship we saw in the data, draw A and B together. If you want to study what happens when that relationship changes, you can design another scenario. Tell the reader which assumption you changed. Two days of data are enough to check the sampling code here. They tell us very little about future risk.
+
+At a million runs, we can bring in parallel computing. What if every worker starts with the same random seed and follows the same steps? We might run the same set of trials many times. Checking the small case first helps us tell a problem with our assumptions apart from a problem with our code.
+
+### Logistics — The nearest stop can wait
+
+![Workers sorting parcels before delivery](/assets/images/blogs/cs-for-x/sorting.webp)
+
+A van leaves a depot at 9:00 to deliver to shops A and B. It takes five minutes to reach A from the depot and ten to reach B. The drive between the shops takes eight minutes either way. Unloading takes five minutes at each shop.
+
+If you visit the nearest shop first, you reach A at 9:05, finish unloading at 9:10 and reach B at 9:18. That’s 13 minutes of driving. Go to B first and you arrive there at 9:10, then reach A at 9:23. That’s 18 minutes of driving.
+
+If the trip ends at the last shop, the first route is faster. Now add one detail. **B only lets vans in until 9:15. A takes deliveries until noon.**
+
+The route with five more minutes of driving is the only one that works. If B needs unloading to finish by 9:15, the driver has no time to spare. Arriving at 9:10 leaves exactly five minutes to unload.
+
+We can draw a graph with the depot and shops as nodes. The weight of each edge is the driving time. Finding the fastest way from the depot to each shop still leaves us with a choice about which shop to visit first. We also need the unloading times and the hours when each shop accepts deliveries. This is a small example of [vehicle routing with time windows](https://developers.google.com/optimization/routing/vrptw).
+
+With two shops, we can try both orders. With ten shops, one van and one visit per shop, there are 10! or 3,628,800 possible orders before we rule any out. I’d introduce algorithm complexity here. Students can see why the method they used for two shops gets expensive as they add stops.
+
+### Urban Planning — Whose time are we saving?
+
+![Buses lined up at a busy Bangkok terminal as passengers wait](/assets/images/blogs/cs-for-x/buses.webp)
+
+Imagine a transport planner trying to reduce the time people spend waiting for a bus. An agent can write a simulation and try different timetables. The planner knows that a train arrives just before the hour and a lot of passengers reach the bus stop together.
+
+Say buses leave at 8:00 and 8:15. A group of 40 people reaches the stop at 8:01. Move the first departure to 8:02 and those 40 people each save 13 minutes, assuming they all fit. That's 520 minutes of waiting saved at one stop.
+
+Add 30 people who are already on board. Suppose leaving two minutes later means each of them arrives two minutes later. That costs them 60 minutes in total. If we count each person’s time equally and only include these two groups, we save 460 minutes overall.
+
+What if the bus only has room for ten more people? Ten save 13 minutes each. The other 30 still have to wait for the next bus. Now the saving is 10 × 13 − 60 = 70 minutes, assuming everyone else fits on the next bus.
+
+As a planner, you might also want to keep anyone at any stop from waiting more than 20 minutes. A timetable that saves the most time across the whole route might leave some passengers waiting longer than that. Which timetable would you choose?
+
+The driver and the planner can both work with graphs. The driver needs a route that meets each shop’s deadline. For the bus planner, I’d run a simulation and vary the train arrival time, the number of passengers and the space on the bus. Would we still pick the same timetable? What we know about how people travel helps us decide what to optimise.
+
+## What changes when AI handles implementation?
+
+![Two students check a bus route map alongside their simulation code](/assets/images/blogs/cs-for-x/transit-code.webp)
+
+On October 27, 2026, Amazon [updated its guidelines for software development engineers](https://www.aboutamazon.com/news/company-news/amazon-software-engineer-role-guideline-ai). Its engineering leaders said that engineers and managers who knew their products and businesses well got the most out of AI-assisted development.
+
+Amazon was describing its own teams. My question goes the other way. What happens when someone who already knows the business learns more about computing?
+
+Let’s go back to the six examples. If everyone can ask a coding agent to write the program, I’d try changing one detail and asking students to predict the result before they run it.
+
+| What I change | What I’d ask the student to explain |
+| --- | --- |
+| Add another search term | How can we find more relevant documents while the share of relevant results falls? |
+| Split the data by patient instead of by image | Do the two scores answer the same question? |
+| Shuffle the rows in the file | Should matches based on order references change? |
+| Sample each asset separately | Which relationship did we lose? |
+| Make the deadline apply to the end of unloading | Which routes would we have to rule out? |
+| Reduce the space left on the bus | Who still benefits from the new timetable? |
+
+One way AI could help in class is by giving students time to try more assumptions. Give two groups the same passenger data. Ask one group to reduce total waiting time and the other to reduce the longest wait. Then swap timetables and ask each group to find out who gains time and who loses it.
+
+There’s a risk here too. If the agent picks the data split, the sampling method and the score, a student could pass every test without making the decision the lesson was meant to teach. I’d want to see why they chose those tests.
+
+## Learning and relearning
+
+![A student checking two records side by side](/assets/images/blogs/cs-for-x/student.webp)
+
+This brings me back to the word *relearn* in my post. Accounting, law and medicine already take years to study. If you’ve been working for a while and decide to learn CS, you also have to work out how to fit those ideas into the way your team works today.
+
+Someone starting now could meet the two ideas together. The day they learn to search court decisions, they measure recall. The day they study diversification, they run a simulation and see what changes when they sample each asset separately.
+
+Someone who’s done the job for years has an advantage too. If you’ve dealt with a shop that takes deliveries until nine but requires drivers to book a slot, you know what’s missing from the route plan. A student with a file of distances and opening hours may never think to ask.
+
+If I could put those groups in a class together, I’d ask the people doing the work to bring a case their current method can’t handle. Students could design the data and tests, then bring the result back to the person who raised the problem. What else would that person need before using this answer at work tomorrow?
+
+## Where does Software Engineering fit in?
+
+![Graduates heading into different parts of the city](/assets/images/blogs/cs-for-x/graduates.webp)
+
+As a backend engineer, I’m also interested in what happens the day someone else wants to use the program.
+
+Suppose a legal team builds a search tool and a second team asks to use it. Who can read which documents? If someone loses access, what happens to old results in the cache? If we change the ranking algorithm, how do we check that important cases people used to find are still near the top?
+
+The legal team could maintain a set of queries and decide which documents belong in the results. Engineers could manage access, update the search index and plan how to go back to the previous version if something goes wrong. Both teams would have to agree on what to test before a release.
+
+Large systems can serve many teams, and a mistake can be costly. We still need people who understand architecture, security and distributed systems in depth. How we split the work depends on what each team can own and the risks it can manage.
+
+I’d recognise CS for X in a law student who can explain recall, a finance student who can tell me why they sampled whole rows and a transport planner who can show which passengers lose time under a new timetable.
+
+They might go days without writing code. They still know which decisions they can make from the results and which assumptions to revisit when the question changes.
+
+**If you could go back to your first course in your own field and bring one idea from CS with you, which would you pick? Why?**
